@@ -313,6 +313,24 @@ Code map (all inside the last <script> on the page):
                    off at the tempo where
                    playback starts (Toboggan
                    76 / 150 / 78 / 160).
+  Build 68: Christmas holiday theme
+                   skin — deep evergreen
+                   accent, warm cream
+                   background, Christmas
+                   gold and red kept,
+                   score still on white
+                   paper; dark mode is a
+                   deep evergreen. No
+                   pieces or features
+                   changed.
+  Build 69: Christmas fun —
+                   tree and reindeer and
+                   snowflakes on the home
+                   screen, gentle falling
+                   snow on the home view
+                   only. Decorations only;
+                   no pieces or features
+                   changed.
                    practice log and one Choose-your-class button; the blue brand
                    icon opens the class list; Classes view lists classes first,
                    then one class at a time.
@@ -328,14 +346,14 @@ The Google Apps Script used for Drive is in <script id="gasSrc">.
 <style>
 /* Layout idea: one column, score on white "paper", controls docked to the bottom edge within thumb reach. */
 :root{
-  --bg:#f1f4f8; --surface:#ffffff; --ink:#152033; --muted:#566377; --line:#d6dde7;
-  --accent:#12508f; --accent-ink:#ffffff; --brass:#b9831c; --rec:#c8322b; --ok:#1f7a4d;
+  --bg:#f6f3ec; --surface:#ffffff; --ink:#12291d; --muted:#5d6f61; --line:#d9e0d5;
+  --accent:#14532d; --accent-ink:#ffffff; --brass:#b9831c; --rec:#c8322b; --ok:#1f7a4d;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f141b;--surface:#19212c;--ink:#e7edf5;--muted:#9aa8ba;--line:#2c3746;--accent:#69a8ec;--accent-ink:#0b1520;--brass:#e3b24c;--rec:#f0655d;--ok:#5fc592;color-scheme:dark;}
+  :root{--bg:#0d1a12;--surface:#16241b;--ink:#eef3ec;--muted:#a3b5a6;--line:#2b3f31;--accent:#7cc79a;--accent-ink:#0b1a10;--brass:#e3b24c;--rec:#f0655d;--ok:#5fc592;color-scheme:dark;}
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -356,9 +374,21 @@ label{display:block;font-weight:600;font-size:.9rem;margin:.75rem 0 .25rem}
 [hidden]{display:none!important}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent) 0 33%,var(--rec) 33% 100%)}
+.mark .xm-tree{width:24px;height:31px;display:block}
+.xmas{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:4px 0 2px}
+.xmas .xm-tree{width:34px;height:44px}
+.xmas .xm-deer{width:58px;height:58px}
+.xmas .xm-flake{width:20px;height:20px;color:var(--brass);align-self:center}
+#vLibrary{position:relative}
+#snowLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#vLibrary>*:not(#snowLayer){position:relative;z-index:1}
+#snowLayer .fl{position:absolute;top:-16px;left:var(--x);width:var(--s);height:var(--s);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23dfe9f5' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2 V22 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.8;animation:xmfall var(--d) linear var(--dl) infinite}
+@keyframes xmfall{to{transform:translate3d(16px,110vh,0) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){#snowLayer{display:none}}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mark{flex:none;width:26px;height:26px;border-radius:7px;background:var(--accent);position:relative}
+.mark{flex:none;width:24px;height:31px;border-radius:7px;background:transparent;position:relative}
 .mark::before,.mark::after{content:"";position:absolute;left:5px;right:5px;height:2px;background:var(--accent-ink);top:8px;box-shadow:0 4px 0 var(--accent-ink),0 8px 0 var(--accent-ink)}
 .mark::after{left:15px;right:auto;width:6px;height:6px;border-radius:50%;top:13px;background:var(--brass);box-shadow:none}
 .tabs{display:flex;gap:4px;flex:none}
@@ -579,7 +609,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
 </head>
 <body>
 <header class="top">
-  <button id="brandBtn" class="brand" type="button" aria-label="Classes"><span class="mark" aria-hidden="true"></span><h1 id="hubTitle">Practice Hub</h1></button>
+  <button id="brandBtn" class="brand" type="button" aria-label="Classes"><span class="mark" aria-hidden="true"><svg class="xm-tree" viewBox="0 0 48 62" aria-hidden="true"><path d="M24 0 L26.5 6 L32 8 L26.5 10 L24 15 L21.5 10 L16 8 L21.5 6 Z" fill="#e3b24c"/><path d="M24 16 L32 32 L16 32 Z" fill="#1f8a4c"/><path d="M24 26 L36 44 L12 44 Z" fill="#1f8a4c"/><path d="M24 36 L40 56 L8 56 Z" fill="#1f8a4c"/><path d="M21.5 56 L26.5 56 L26.5 62 L21.5 62 Z" fill="#7a4a21"/><circle cx="24" cy="27" r="1.8" fill="#e3b24c"/><circle cx="19" cy="39" r="1.8" fill="#c8322b"/><circle cx="29" cy="39" r="1.8" fill="#e3b24c"/><circle cx="24" cy="49" r="1.8" fill="#c8322b"/></svg></span><h1 id="hubTitle">Practice Hub</h1></button>
   <nav class="tabs" aria-label="Sections">
     <button id="tabPractice" class="tab on" type="button" data-i18n="Practice">Practice</button>
     <button id="tabTeacher" class="tab" type="button" data-i18n="Teacher">Teacher</button>
@@ -590,7 +620,9 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
 
 <main>
 <section id="vLibrary">
+  <div id="snowLayer" aria-hidden="true"><span class="fl" style="--x:3%;--s:11px;--d:15s;--dl:-2s"></span><span class="fl" style="--x:12%;--s:9px;--d:18s;--dl:-9s"></span><span class="fl" style="--x:21%;--s:13px;--d:13s;--dl:-5s"></span><span class="fl" style="--x:30%;--s:10px;--d:17s;--dl:-12s"></span><span class="fl" style="--x:41%;--s:14px;--d:14s;--dl:-7s"></span><span class="fl" style="--x:52%;--s:10px;--d:19s;--dl:-1s"></span><span class="fl" style="--x:63%;--s:12px;--d:15s;--dl:-11s"></span><span class="fl" style="--x:72%;--s:9px;--d:16s;--dl:-6s"></span><span class="fl" style="--x:83%;--s:13px;--d:13s;--dl:-14s"></span><span class="fl" style="--x:93%;--s:11px;--d:18s;--dl:-4s"></span></div>
   <h2>Practice Hub</h2>
+  <div class="xmas" aria-hidden="true"><svg class="xm-flake" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2 V22 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5"/></g></svg><svg class="xm-tree" viewBox="0 0 48 62" aria-hidden="true"><path d="M24 0 L26.5 6 L32 8 L26.5 10 L24 15 L21.5 10 L16 8 L21.5 6 Z" fill="#e3b24c"/><path d="M24 16 L32 32 L16 32 Z" fill="#1f8a4c"/><path d="M24 26 L36 44 L12 44 Z" fill="#1f8a4c"/><path d="M24 36 L40 56 L8 56 Z" fill="#1f8a4c"/><path d="M21.5 56 L26.5 56 L26.5 62 L21.5 62 Z" fill="#7a4a21"/><circle cx="24" cy="27" r="1.8" fill="#e3b24c"/><circle cx="19" cy="39" r="1.8" fill="#c8322b"/><circle cx="29" cy="39" r="1.8" fill="#e3b24c"/><circle cx="24" cy="49" r="1.8" fill="#c8322b"/></svg><svg class="xm-deer" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#7a4a21" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 26 L16 8 M20 18 L13 13 M17 12 L15 4"/><path d="M40 26 L48 8 M44 18 L51 13 M47 12 L49 4"/></g><ellipse cx="15" cy="32" rx="4" ry="6" fill="#8b5a2b" transform="rotate(-25 15 32)"/><ellipse cx="49" cy="32" rx="4" ry="6" fill="#8b5a2b" transform="rotate(25 49 32)"/><ellipse cx="32" cy="40" rx="15" ry="13" fill="#a06a35"/><circle cx="26" cy="38" r="2" fill="#1a1a1a"/><circle cx="38" cy="38" r="2" fill="#1a1a1a"/><ellipse cx="32" cy="47" rx="8" ry="5" fill="#d9b48f"/><circle cx="32" cy="45" r="3.5" fill="#c8322b"/><path d="M28 50 Q32 53 36 50" stroke="#7a4a21" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><svg class="xm-tree" viewBox="0 0 48 62" aria-hidden="true"><path d="M24 0 L26.5 6 L32 8 L26.5 10 L24 15 L21.5 10 L16 8 L21.5 6 Z" fill="#e3b24c"/><path d="M24 16 L32 32 L16 32 Z" fill="#1f8a4c"/><path d="M24 26 L36 44 L12 44 Z" fill="#1f8a4c"/><path d="M24 36 L40 56 L8 56 Z" fill="#1f8a4c"/><path d="M21.5 56 L26.5 56 L26.5 62 L21.5 62 Z" fill="#7a4a21"/><circle cx="24" cy="27" r="1.8" fill="#e3b24c"/><circle cx="19" cy="39" r="1.8" fill="#c8322b"/><circle cx="29" cy="39" r="1.8" fill="#e3b24c"/><circle cx="24" cy="49" r="1.8" fill="#c8322b"/></svg><svg class="xm-flake" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2 V22 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5"/></g></svg></div>
   <p class="muted" data-i18n="Your band practice, in one place.">Your band practice, in one place.</p>
   <ol class="steps">
     <li data-i18n="Type your name below.">Type your name below.</li>
@@ -604,7 +636,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
   </div>
   <div class="row"><button id="goClassesBtn" class="primary" type="button" data-i18n="Choose your class">Choose your class</button><button id="goSightBtn" type="button" data-i18n="Sight Reading">Sight Reading</button></div>
   <p id="libStatus" class="status" role="status"></p>
-  <p class="hint">Hub build 67</p>
+  <p class="hint">Hub build 69</p>
 </section>
 
 <section id="vClasses" hidden>
