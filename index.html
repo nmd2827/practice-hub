@@ -467,6 +467,10 @@ Code map (all inside the last <script> on the page):
                    music-font
                    glyphs, fixes
                    iOS tofu box).
+  Build 84: Theory
+                   Worksheets
+                   removed for
+                   now (Nick).
                    practice log and one Choose-your-class button; the blue brand
                    icon opens the class list; Classes view lists classes first,
                    then one class at a time.
@@ -785,17 +789,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
 .nr-panel input[type=checkbox]{width:1.3rem;height:1.3rem}
 .nr-panel .row{flex-wrap:wrap;gap:.6rem}
 .mus-svg{display:block;width:auto;height:104px;max-width:100%;margin:0 auto}
-.tw-visual .mus-svg{height:118px}
 .rr-slot .sym .mus-svg{height:46px}
-.tw-visual{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 8px;color:var(--ink);text-align:center;font-size:3.2rem;line-height:1.25;min-height:96px}
-.tw-visual.tw-svg{font-size:1rem}
-.tw-visual svg{display:block;width:100%;height:auto;max-height:300px}
-.tw-visual [data-tw-key]{cursor:pointer}
-.tw-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.tw-choices button{min-height:60px;font-size:1.1rem;font-weight:700}
-.tw-choices button.nr-right{background:var(--ok);border-color:var(--ok);color:#fff}
-.tw-choices button.nr-wrong{background:var(--rec);border-color:var(--rec);color:#fff}
-@media (max-width:520px){.tw-choices{grid-template-columns:1fr}}
 @media (max-width:520px){.nr-letters{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -828,7 +822,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
   </div>
   <div class="row"><button id="goClassesBtn" class="primary" type="button" data-i18n="Choose your class">Choose your class</button><button id="goSightBtn" type="button" data-i18n="Sight Reading">Sight Reading</button></div>
   <p id="libStatus" class="status" role="status"></p>
-  <p class="hint">Hub build 83</p>
+  <p class="hint">Hub build 84</p>
 </section>
 
 <section id="vClasses" hidden>
@@ -955,14 +949,6 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
     <div class="row"><button id="nrRefreshBtn" type="button" data-i18n="Check note reader results">Check note reader results</button></div>
     <p id="nrTeacherMsg" class="status" role="status"></p>
     <div id="nrTeacherList"></div>
-  </div>
-
-  <div class="box">
-    <h3 data-i18n="Theory Worksheets results">Theory Worksheets results</h3>
-    <p class="hint">Theory Worksheet sessions students send: unit, worksheet, accuracy, and grade.</p>
-    <div class="row"><button id="twRefreshBtn" type="button" data-i18n="Check theory worksheet results">Check theory worksheet results</button></div>
-    <p id="twTeacherMsg" class="status" role="status"></p>
-    <div id="twTeacherList"></div>
   </div>
 
   <div class="box">
@@ -5749,7 +5735,6 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
     <button data-tool-page="vToolTuner" type="button" data-i18n="Band Tuner">Band Tuner</button>
     <button data-tool-page="vToolNoteTrainer" type="button" data-i18n="Note Trainer">Note Trainer</button>
     <button data-tool-page="vToolNoteReader" type="button" data-i18n="Note Reader">Note Reader</button>
-    <button data-tool-page="vToolTheory" type="button" data-i18n="Theory Worksheets">Theory Worksheets</button>
     <button data-tool-page="vToolWorksheets" type="button" data-i18n="Tuning Worksheets">Tuning Worksheets</button>
     <button data-tool-page="vToolRhythm" type="button" data-i18n="Rhythm Rockers">Rhythm Rockers</button>
   </div>
@@ -6062,46 +6047,6 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
         <button id="nrSubmitBtn" class="primary" type="button" data-i18n="Send my Note Reader results">Send my Note Reader results</button>
       </div>
       <p id="nrMsg" class="status" role="status"></p>
-    </div>
-  </div>
-</section>
-
-<section id="vToolTheory" hidden>
-  <div class="phead">
-    <button class="ghost" id="twBackBtn" type="button">&lsaquo; Back to Tools</button>
-  </div>
-<div class="theory">
-    <h3 data-i18n="Theory Worksheets">Theory Worksheets</h3>
-    <p class="muted" data-i18n="Original theory practice: notation, basics, keyboard, symbols and terms.">Original theory practice: notation, basics, keyboard, symbols and terms.</p>
-    <p id="twContext" class="box"></p>
-    <div class="nr-seg" id="twUnitSeg" role="group" aria-label="Unit">
-      <button type="button" data-tw-unit="notation" data-i18n="Notation">Notation</button>
-      <button type="button" data-tw-unit="basics" data-i18n="Basics">Basics</button>
-      <button type="button" data-tw-unit="keyboard" data-i18n="Keyboard">Keyboard</button>
-      <button type="button" data-tw-unit="symbols" data-i18n="Symbols &amp; Terms">Symbols &amp; Terms</button>
-    </div>
-    <div class="nr-seg" id="twLevelSeg" role="group" aria-label="Worksheet">
-      <button type="button" data-tw-level="A" data-i18n="Worksheet A">Worksheet A</button>
-      <button type="button" data-tw-level="B" data-i18n="Worksheet B">Worksheet B</button>
-      <button type="button" id="twNewBtn" data-i18n="New worksheet">New worksheet</button>
-    </div>
-    <p id="twProgress" class="muted"></p>
-    <p class="nr-feedback" id="twPrompt"></p>
-    <div class="tw-visual" id="twVisual"></div>
-    <div class="tw-choices" id="twChoices"></div>
-    <p class="nr-feedback" id="twFeedback" role="status"></p>
-    <p id="twScore" class="box"></p>
-    <div class="row">
-      <button id="twNextBtn" class="primary" type="button" data-i18n="Next question" hidden>Next question</button>
-    </div>
-    <div class="box nr-panel">
-      <p id="twSummary" class="muted"></p>
-      <div class="row">
-        <label><span data-i18n="Your name">Your name</span> <input type="text" id="twName" autocomplete="name"></label>
-        <label><span data-i18n="Class">Class</span> <select id="twClass"><option value="" data-i18n="Pick your class">Pick your class</option></select></label>
-        <button id="twSubmitBtn" class="primary" type="button" data-i18n="Send my Theory Worksheet results">Send my Theory Worksheet results</button>
-      </div>
-      <p id="twMsg" class="status" role="status"></p>
     </div>
   </div>
 </section>
@@ -6451,7 +6396,7 @@ var $=function(id){return document.getElementById(id);};
 function h(tag,props){var el=document.createElement(tag);if(props)for(var k in props){if(k==='dataset'){for(var d in props[k])el.dataset[d]=props[k][d];}else el[k]=props[k];}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;el.appendChild(typeof c==='string'?document.createTextNode(c):c);}return el;}
 var LS={get:function(k,d){try{var v=localStorage.getItem('ph.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem('ph.'+k,JSON.stringify(v));}catch(e){}}};
 var LANG=LS.get('lang','en');
-var I18N={es:{"Practice": "Práctica", "Teacher": "Maestro", "Your band practice, in one place.": "Tu práctica de banda, en un solo lugar.", "Type your name below.": "Escribe tu nombre abajo.", "Tap your class to find your music.": "Toca tu clase para encontrar tu música.", "Open your piece, listen, and practice. Tap a note to start there. Loop a tricky spot.": "Abre tu pieza, escucha y practica. Toca una nota para empezar ahí. Repite en bucle la parte difícil.", "Tap Record, then Submit.": "Toca Grabar y luego Enviar.", "Your name": "Tu nombre", "First and last name": "Nombre y apellido", "% speed": "% de velocidad", "Choose your class": "Elige tu clase", "‹ All classes": "‹ Todas las clases", "Classes": "Clases", "Tap your class to see its music.": "Toca tu clase para ver su música.", "Nothing here yet.": "Nada aquí todavía.", "Nothing here yet. Your teacher adds music in the Teacher tab.": "Nada aquí todavía. Tu maestro añade música en la pestaña Maestro.", "No pieces yet. Your teacher adds them in the Teacher tab.": "Aún no hay piezas. Tu maestro las añade en la pestaña Maestro.", "Not sorted by class yet": "Aún sin clasificar", " piece": " pieza", " pieces": " piezas", "‹ All pieces": "‹ Todas las piezas", "‹ Back to Tools": "‹ Volver a Herramientas", "Score": "Partitura", "Parts and sound": "Partes y sonido", "No sound?": "¿Sin sonido?", "Restart": "Reiniciar", "Metronome": "Metrónomo", "Speed": "Velocidad", "Tempo": "Tempo", "Start at measure": "Empezar en el compás", "Count-in": "Conteo", "Loop": "Bucle", "from m.": "desde el compás", "to m.": "hasta el compás", "Play": "Reproducir", "Pause": "Pausa", "Record": "Grabar", "Stop": "Parar", "Recording": "Grabando", "More": "Más", "Less": "Menos", "Your recording": "Tu grabación", "Note to your teacher (optional)": "Nota para tu maestro (opcional)", "Save recording to turn in": "Guardar grabación para entregar", "Submit": "Enviar", "Turned in": "Entregado", "Save a copy": "Guardar una copia", "Record again": "Grabar de nuevo", "Close": "Cerrar", "Listen first. Submit sends this recording straight to your teacher.": "Escucha primero. Enviar manda esta grabación directamente a tu maestro.", "Listen first. Then save the recording and hand it in the way your teacher asked.": "Escucha primero. Luego guarda la grabación y entrégala como te indicó tu maestro.", "Opening...": "Abriendo...", "This piece has no music file yet.": "Esta pieza aún no tiene archivo de música.", "This piece could not be opened. Check the internet connection and try again.": "No se pudo abrir esta pieza. Revisa la conexión a internet e inténtalo de nuevo.", "Loading the instrument sound...": "Cargando el sonido del instrumento...", "The instrument sound is still downloading. A plain tone plays until it is ready.": "El sonido del instrumento aún se está descargando. Mientras tanto suena un tono simple.", "The real instrument sound could not load, so a plain tone is playing. Check the internet connection.": "No se pudo cargar el sonido real del instrumento, así que suena un tono simple. Revisa la conexión a internet.", "The instrument samples were silent on this device, so a plain tone is playing instead. Please tell your teacher.": "Las muestras del instrumento no sonaron en este dispositivo, así que suena un tono simple. Avísale a tu maestro.", "Recording is not available here. Open this page from its https web address in Chrome, Safari, Edge or Firefox.": "La grabación no está disponible aquí. Abre esta página desde su dirección web https en Chrome, Safari, Edge o Firefox.", "Recording. Play after the count-in. Headphones keep the backing track out of your recording.": "Grabando. Toca después del conteo. Los audífonos evitan que la pista de acompañamiento se grabe.", "Recording. Tap Stop when you finish.": "Grabando. Toca Parar cuando termines.", "The microphone is blocked. Allow microphone access for this site in your browser settings, then tap Record again.": "El micrófono está bloqueado. Permite el acceso al micrófono para este sitio en los ajustes del navegador y luego toca Grabar de nuevo.", "Type your name first so your teacher knows whose recording this is.": "Escribe tu nombre primero para que tu maestro sepa de quién es esta grabación.", "Type your name first.": "Escribe tu nombre primero.", "Sending to your teacher...": "Enviando a tu maestro...", "Turned in. Your teacher has your recording.": "Entregado. Tu maestro ya tiene tu grabación.", "✓ Turned in — your teacher has your recording.": "✓ Entregado — tu maestro tiene tu grabación.", "It did not send. Check your internet connection and tap Submit again, or use Save a copy and give the file to your teacher.": "No se envió. Revisa tu conexión a internet y toca Enviar de nuevo, o usa Guardar una copia y dale el archivo a tu maestro.", "The recording could not be read. Record again.": "No se pudo leer la grabación. Graba de nuevo.", "Checking for pieces from your teacher...": "Buscando piezas de tu maestro...", "The pieces in your teacher's Drive folder could not be reached. Check the internet connection and reload.": "No se pudo acceder a las piezas en la carpeta de Drive de tu maestro. Revisa tu conexión a internet y recarga la página.", "Tapping notes did not work on this score. Tell your teacher, and use Start at measure below for now.": "Tocar las notas no funcionó en esta partitura. Avísale a tu maestro y usa Empezar en el compás por ahora.", "Plays back": "Reproduce", "Example": "Ejemplo", "Feedback from your teacher": "Comentarios de tu maestro", "Sound: ": "Sonido: ", "Sounds ": "Sonidos ", "ready": "listo", "loading": "cargando", "plain tone": "tono simple", "off": "apagado", "This piece has {n} measures": "Esta pieza tiene {n} compases", " at ": " a ", "All parts": "Todas las partes", "Only ": "Solo ", "Show on the page": "Mostrar en la página", "Untick Hear to mute a part, for example your own, and play it yourself.": "Desmarca Escuchar para silenciar una parte, por ejemplo la tuya, y tocarla tú mismo.", "Hear": "Escuchar", "Percussion": "Percusión", "Sound for ": "Sonido de ", "Playing a test tone...": "Reproduciendo un tono de prueba...", "This is a preview inside another app, where recording and real instrument sounds are blocked; open the hub from its web link.": "Esto es una vista previa dentro de otra app, donde la grabación y los sonidos reales de los instrumentos están bloqueados; abre el centro desde su enlace web.", "Sample player missing.": "Falta el reproductor de muestras.", "Sound check: a test tone just played (engine {e}, signal {s}{d}).{i}{l} If you heard nothing, your device is muting it: turn off Silent mode, raise the media volume, and check Bluetooth or headphones.": "Prueba de sonido: acaba de sonar un tono de prueba (motor {e}, señal {s}{d}).{i}{l} Si no escuchaste nada, tu dispositivo lo está silenciando: desactiva el modo Silencio, sube el volumen multimedia y revisa el Bluetooth o los audífonos.", ", samples silent": ", muestras en silencio", "Instrument: ": "Instrumento: ", " loaded": " cargado", " not loaded yet": " aún no cargado", "Sound check failed: engine {e}, no signal.": "La prueba de sonido falló: motor {e}, sin señal.", "Send this exact message to your teacher.": "Envía este mensaje exacto a tu maestro.", "Saved as \"{f}\". ": "Guardado como \"{f}\". ", "Now upload that file to the assignment your teacher posted.": "Ahora sube ese archivo a la tarea que publicó tu maestro.", "Now send that file to your teacher.": "Ahora envía ese archivo a tu maestro.", "chosen by your teacher": "elegido por tu maestro", "matched to the part names": "según los nombres de las partes", "chosen by you": "elegido por ti", "loads on Play": "carga al reproducir", "Flute": "Flauta", "Piccolo": "Flautín", "Oboe": "Oboe", "Clarinet": "Clarinete", "Bassoon": "Fagot", "Soprano sax": "Saxofón soprano", "Alto sax": "Saxofón alto", "Tenor sax": "Saxofón tenor", "Bari sax": "Saxofón barítono", "Trumpet": "Trompeta", "French horn": "Trompa", "Trombone or euphonium": "Trombón o bombardino", "Tuba": "Tuba", "Violin": "Violín", "Viola": "Viola", "Cello": "Violoncello", "String bass": "Contrabajo", "Piano": "Piano", "Xylophone": "Xilófono", "Marimba": "Marimba", "Bells": "Campanas", "Vibraphone": "Vibráfono", "Timpani": "Timbales", "Guitar": "Guitarra", "Recorder": "Flauta dulce", "Voice": "Voz", "English horn": "Corno inglés", "Muted trumpet": "Trompeta con sordina", "Harp": "Arpa", "Chimes": "Campanas tubulares", "Celesta": "Celesta", "Organ": "Órgano", "Electric bass": "Bajo eléctrico", "Steel-string guitar": "Guitarra de cuerdas de acero", "String section": "Sección de cuerdas", "Brass section": "Sección de metales", "Concert pitch: ": "Tono de concierto: ", "Valves": "Válvulas", "Open": "Abierta", "Slide position": "Posición de la vara", "This note is outside the slide chart.": "Esta nota está fuera de la tabla de posiciones.", "Fingerings for this instrument are not in the hub yet. Ask your teacher.": "Las digitaciones para este instrumento aún no están en el centro. Pregúntale a tu maestro.", "Thumb": "Pulgar", "Left hand": "Mano izquierda", "Right hand": "Mano derecha", "Octave key": "Llave de octava", "Eb key": "Llave Eb", "G# key": "Llave Sol#", "low C key": "Llave Do grave", "low C# key": "Llave Do# grave", "LH pinky": "Meñique izq.", "RH pinky": "Meñique der.", "Side key": "Llave lateral", "Palm-key notes are not in the hub yet. Ask your teacher.": "Las notas de las llaves de palma aún no están en el centro. Pregúntale a tu maestro.", "This note is outside the fingering chart.": "Esta nota está fuera de la tabla de digitaciones.", " part": " parte", " parts": " partes", "Sight Reading": "Lectura a primera vista", "Pick your instrument and get a short new excerpt to read and play.": "Elige tu instrumento y recibe un fragmento corto y nuevo para leer y tocar.", "Instrument": "Instrumento", "Sight reading is for pitched instruments for now.": "La lectura a primera vista es por ahora solo para instrumentos melódicos.", "New excerpt": "Nuevo fragmento", "‹ Home": "‹ Inicio", "Key: ": "Tonalidad: ", "Trombone": "Trombón", "Euphonium": "Bombardino", "Time signature": "Compás", "Concert key": "Tonalidad de concierto", "Any": "Cualquiera", "Habits": "Hábitos", "Choose your instrument.": "Elige tu instrumento.", "Video lessons and play-along tracks for Habits of a Successful Beginner Band Musician, from GIA Publications.": "Lecciones en video y pistas de acompañamiento de Habits of a Successful Beginner Band Musician, de GIA Publications.", "Tap a video to open the GIA video list, then tap WATCH next to that exercise.": "Toca un video para abrir la lista de videos de GIA y luego toca WATCH junto a ese ejercicio.", "The video page also offers a downloadable Clarinet Fingering Chart.": "La página del video también ofrece una tabla de digitación de clarinete descargable.", "‹ Back to Habits": "‹ Volver a Hábitos", "A few numbers are not listed on GIA's page: #25, #30, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.", "Exercises 1–50": "Ejercicios 1–50", "Exercises 51–100": "Ejercicios 51–100", "Clarinet Register Prep": "Preparación de registro de clarinete", "Exercises 101–150": "Ejercicios 101–150", "Basic Daily Warmup": "Calentamiento diario básico", "Intermediate Daily Warmup": "Calentamiento diario intermedio", "Exercises 151–197": "Ejercicios 151–197", "Clarinet Clinics": "Clínicas de clarinete", "Alto Saxophone": "Saxofón alto", "Alto Sax Clinics": "Clínicas de saxofón alto", "Advanced Daily Warmup": "Calentamiento diario avanzado", "The video page also offers a downloadable Alto Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón alto descargable.", "Trombone Clinics": "Clínicas de trombón", "The video page also offers a downloadable Trombone Position Chart.": "La página del video también ofrece una tabla de posiciones de trombón descargable.", "More instruments": "Más instrumentos", "Bass Clarinet": "Clarinete bajo", "Tenor Saxophone": "Saxofón tenor", "Baritone Saxophone": "Saxofón barítono", "French Horn": "Corno francés", "Baritone TC": "Barítono TC", "Keyboard Percussion": "Percusión de teclado", "Bass": "Bajo", "Electric Bass": "Bajo eléctrico", "Flute Clinics": "Clínicas de flauta", "Oboe Clinics": "Clínicas de oboe", "Bassoon Clinics": "Clínicas de fagot", "Bass Clarinet Clinics": "Clínicas de clarinete bajo", "Tenor Sax Clinics": "Clínicas de saxofón tenor", "Baritone Sax Clinics": "Clínicas de saxofón barítono", "Trumpet Clinics": "Clínicas de trompeta", "Euphonium Clinics": "Clínicas de bombardino", "Tuba Clinics": "Clínicas de tuba", "Percussion Clinics": "Clínicas de percusión", "Keyboard Percussion Clinics": "Clínicas de percusión de teclado", "Bass Clarinet Register Prep": "Preparación de registro de clarinete bajo", "Percussion Rudiments Intro": "Introducción a los rudimentos de percusión", "Percussion Rudiments": "Rudimentos de percusión", "Accessory Percussion": "Percusión accesoria", "A few numbers are not listed on GIA's page: #25, #30, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.", "A few numbers are not listed on GIA's page: #25, #30, #58b, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #181b, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #58b, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #181b, #186a, #186b.", "The video page also offers a downloadable Flute Fingering Chart.": "La página del video también ofrece una tabla de digitación de flauta descargable.", "The video page also offers a downloadable Oboe Fingering Chart.": "La página del video también ofrece una tabla de digitación de oboe descargable.", "The video page also offers a downloadable Bassoon Fingering Chart.": "La página del video también ofrece una tabla de digitación de fagot descargable.", "The video page also offers a downloadable Bass Clarinet Fingering Chart.": "La página del video también ofrece una tabla de digitación de clarinete bajo descargable.", "The video page also offers a downloadable Tenor Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón tenor descargable.", "The video page also offers a downloadable Baritone Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón barítono descargable.", "The video page also offers a downloadable Trumpet Fingering Chart.": "La página del video también ofrece una tabla de digitación de trompeta descargable.", "The video page also offers a downloadable French Horn Fingering Chart.": "La página del video también ofrece una tabla de digitación de corno francés descargable.", "The video page also offers a downloadable Euphonium Fingering Chart.": "La página del video también ofrece una tabla de digitación de bombardino descargable.", "The video page also offers a downloadable Baritone (TC) Fingering Chart.": "La página del video también ofrece una tabla de digitación de barítono (TC) descargable.", "The video page also offers a downloadable Tuba Fingering Chart.": "La página del video también ofrece una tabla de digitación de tuba descargable.", "The video page also offers a downloadable Mallet Note Chart.": "La página del video también ofrece una tabla de notas de mazo descargable.", "If a video feels too slow or too fast, tap the three-dot button in the player and choose Playback speed.": "Si un video se siente demasiado lento o rápido, toca el botón de tres puntos del reproductor y elige Velocidad de reproducción.", "If a video link won't open, view this page in Safari or Chrome instead.": "Si un enlace de video no se abre, mira esta página en Safari o Chrome.", "Habits videos": "Videos de Habits", "instruments": "instrumentos", "Tap Record, play the exercise, then tap Stop.": "Toca Grabar, toca el ejercicio y luego toca Detener.", "Keep this page open while you record — switching apps can stop the recording.": "Mantén esta página abierta mientras grabas — cambiar de aplicación puede detener la grabación.", "Warm-Ups": "Calentamientos", "Tools": "Herramientas", "Practice tools for the band room.": "Herramientas de práctica para la sala de banda.", "Tuning Worksheets": "Hojas de trabajo de afinación", "The worksheets the tuner is built from — open or download a copy.": "Las hojas de trabajo en las que se basa el afinador: ábrelas o descárgalas.", "Note Trainer": "Entrenador de notas", "Band Tuner": "Afinador de banda", "Practice fingerings with note-reading and microphone modes, plus tuning tools.": "Practica digitaciones con modos de lectura de notas y micrófono, además de herramientas de afinación.", "Rhythm Rockers": "Rhythm Rockers", "Note Reader": "Lector de Notas", "Read notes in treble clef and bass clef.": "Lee notas en clave de sol y clave de fa.", "Note Reader: treble and bass clef note names": "Lector de Notas: nombres de notas en clave de sol y fa", "What note is this?": "¿Qué nota es esta?", "Treble clef": "Clave de sol", "Bass clef": "Clave de fa", "Both clefs": "Ambas claves", "Include sharps and flats": "Incluir sostenidos y bemoles", "Flat": "Bemol", "Natural": "Natural", "Sharp": "Sostenido", "Correct! That note is {n}.": "¡Correcto! Esa nota es {n}.", "Not quite. That note is {n}.": "Casi. Esa nota es {n}.", "Next note": "Siguiente nota", "Score": "Puntuación", "Streak": "Racha", "Best streak": "Mejor racha", "Accuracy": "Precisión", "Attempts": "Intentos", "Grade": "Calificación", "Excellent": "Excelente", "Good": "Bien", "Fair": "Regular", "Keep practicing": "Sigue practicando", "Your Note Reader session": "Tu sesión de Lector de Notas", "Answer a note first, then send your results.": "Responde una nota primero y luego envía tus resultados.", "Send my Note Reader results": "Enviar mis resultados de Lector de Notas", "Sent. Your teacher has your Note Reader results.": "Enviado. Tu maestro tiene tus resultados de Lector de Notas.", "Note Reader for {c}": "Lector de Notas para {c}", "Open Note Reader from your class page so your results are labeled with your class, or pick your class below.": "Abre Lector de Notas desde la página de tu clase para que tus resultados lleven tu clase, o elige tu clase abajo.", "Note Reader results": "Resultados de Lector de Notas", "Check note reader results": "Ver resultados de Lector de Notas", "No note reader results yet.": "Aún no hay resultados de Lector de Notas.", "Note Reader results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.": "Los resultados de Lector de Notas aún no están configurados. Los resultados guardados en los dispositivos de los estudiantes se enviarán cuando se actualice la conexión del maestro.", "Reset session": "Reiniciar sesión", "Last line": "Última línea", "hit": "aciertos", "near": "casi", "missed": "falladas", "extra taps": "toques extra", "Learn": "Aprender", "Type counts": "Escribir conteos", "Play it": "Tócalo", "Prove you can count it, or prove you can play it.": "Demuestra que puedes contarlo, o demuestra que puedes tocarlo.", "Type the count under each note and rest. Rests count in parentheses, like (2). Use + or & for the and.": "Escribe el conteo debajo de cada nota y silencio. Los silencios cuentan entre paréntesis, como (2). Usa + o & para el «y».", "Check my counts": "Revisar mis conteos", "Send my typed counts": "Enviar mis conteos escritos", "Clear answers": "Borrar respuestas", "Type counts for Unit {u} line {l}": "Escribe los conteos de la Unidad {u} línea {l}", "Open a rhythm line above first.": "Abre primero una línea de ritmo arriba.", "Counts score": "Puntuación de conteos", "Best": "Mejor", "Fix the red ones and check again.": "Corrige los rojos y revisa otra vez.", "All counts correct. Nice counting!": "Todos los conteos correctos. ¡Buen conteo!", "Check your counts first, then send them.": "Revisa tus conteos primero y luego envíalos.", "Sent. Your teacher has your typed counts.": "Enviado. Tu maestro tiene tus conteos escritos.", "Record playing this rhythm": "Grabar tocando este ritmo", "Clap it or play it on your instrument. You get a 4-click count-in at the line tempo.": "Apláudelo o tócalo en tu instrumento. Tendrás una cuenta de 4 clics al tempo de la línea.", "Count-in... get ready.": "Cuenta de entrada... prepárate.", "Recording. Play the rhythm now. Tap Stop when you finish.": "Grabando. Toca el ritmo ahora. Toca Parar cuando termines.", "Listen back, then send it to your teacher. Your teacher grades the recording.": "Escúchala y luego envíala a tu maestro. Tu maestro califica la grabación.", "Send recording to my teacher": "Enviar grabación a mi maestro", "Record again": "Grabar otra vez", "Save a copy": "Guardar una copia", "Record your rhythm first, then send it.": "Graba tu ritmo primero y luego envíalo.", "It did not send. Check your internet connection and tap Send again, or use Save a copy.": "No se envió. Revisa tu conexión a internet y toca Enviar otra vez, o usa Guardar una copia.", "note": "nota", "rest": "silencio", "tied": "ligada", "Theory Worksheets": "Hojas de Teoría", "Notation": "Notación", "Basics": "Fundamentos", "Keyboard": "Teclado", "Symbols & Terms": "Símbolos y Términos", "Original theory practice: notation, basics, keyboard, symbols and terms.": "Práctica de teoría original: notación, fundamentos, teclado, símbolos y términos.", "Theory Worksheets: notation, basics, keyboard, symbols and terms": "Hojas de Teoría: notación, fundamentos, teclado, símbolos y términos", "Theory Worksheets for {c}": "Hojas de Teoría para {c}", "Open Theory Worksheets from your class page so your results are labeled with your class, or pick your class below.": "Abre Hojas de Teoría desde la página de tu clase para que tus resultados lleven tu clase, o elige tu clase abajo.", "Worksheet A": "Hoja A", "Worksheet B": "Hoja B", "New worksheet": "Hoja nueva", "Question": "Pregunta", "Next question": "Siguiente pregunta", "See my grade": "Ver mi nota", "answered": "respondidas", "Your Theory Worksheet": "Tu Hoja de Teoría", "Worksheet complete. Send it for credit!": "¡Hoja completa. Envíala para crédito!", "Finish all 10 questions to send for credit.": "Termina las 10 preguntas para enviarla para crédito.", "Finish all 10 questions first, then send your worksheet for credit.": "Termina primero las 10 preguntas y luego envía tu hoja para crédito.", "Send my Theory Worksheet results": "Enviar mis resultados de Teoría", "Sent. Your teacher has your Theory Worksheet results.": "Enviado. Tu maestro tiene tus resultados de Teoría.", "Theory Worksheets results": "Resultados de Hojas de Teoría", "Check theory worksheet results": "Revisar resultados de teoría", "No theory worksheet results yet.": "Aún no hay resultados de teoría.", "Theory Worksheet results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.": "Los resultados de teoría aún no están configurados. Los resultados guardados en los dispositivos se enviarán cuando se actualice la conexión del maestro.", "Correct! ": "¡Correcto! ", "Not quite. ": "No exactamente. ", "whole note": "redonda", "half note": "blanca", "quarter note": "negra", "eighth note": "corchea", "sixteenth note": "semicorchea", "whole rest": "silencio de redonda", "half rest": "silencio de blanca", "quarter rest": "silencio de negra", "eighth rest": "silencio de corchea", "sixteenth rest": "silencio de semicorchea", "dotted half note": "blanca con puntillo", "dotted quarter note": "negra con puntillo", "Treble clef": "Clave de sol", "Bass clef": "Clave de fa", "Alto clef": "Clave de do en tercera", "Tenor clef": "Clave de do en cuarta", "Half step": "Medio tono", "Whole step": "Tono entero", "Octave": "Octava", "Unison": "Unísono", "No sharps or flats": "Sin sostenidos ni bemoles", "1 sharp": "1 sostenido", "2 sharps": "2 sostenidos", "3 sharps": "3 sostenidos", "4 sharps": "4 sostenidos", "1 flat": "1 bemol", "2 flats": "2 bemoles", "3 flats": "3 bemoles", "4 flats": "4 bemoles", "Raises the note a half step": "Sube la nota medio tono", "Lowers the note a half step": "Baja la nota medio tono", "Cancels a sharp or flat": "Cancela un sostenido o bemol", "Raises the note a whole step": "Sube la nota un tono entero", "How many beats does this note get in 4/4?": "¿Cuántos tiempos vale esta nota en 4/4?", "How many beats of silence does this rest get in 4/4?": "¿Cuántos tiempos de silencio vale este silencio en 4/4?", "That is a {n}. It gets {b} beat(s) in 4/4.": "Es una {n}. Vale {b} tiempo(s) en 4/4.", "A dot adds half the value. How many beats is this dotted note in 4/4?": "El puntillo añade la mitad del valor. ¿Cuántos tiempos vale esta nota con puntillo en 4/4?", "A dotted {n} is {b} plus half of itself: {t} beat(s).": "Una {n} con puntillo es {b} más la mitad: {t} tiempo(s).", "Two tied notes sound as one. How many beats in total?": "Dos notas ligadas suenan como una. ¿Cuántos tiempos en total?", "Add them together: {a} + {b} = {t} beat(s).": "Súmalos: {a} + {b} = {t} tiempo(s).", "A measure in {m}/4 already has {u} beat(s). What completes the measure?": "Un compás en {m}/4 ya tiene {u} tiempo(s). ¿Qué completa el compás?", "{m} - {u} = {x} beat(s) left, so a {n} completes it.": "{m} - {u} = {x} tiempo(s) restantes, así que una {n} lo completa.", "Add up every note and rest. How many beats in total?": "Suma cada nota y silencio. ¿Cuántos tiempos en total?", "The values add to {t} beat(s).": "Los valores suman {t} tiempo(s).", "In {t}/4, how many beats are in each measure?": "En {t}/4, ¿cuántos tiempos hay en cada compás?", "In {t}/4, which note value gets one beat?": "En {t}/4, ¿qué figura vale un tiempo?", "The top number counts beats per measure; the bottom 4 means a quarter note gets one beat.": "El número de arriba cuenta los tiempos por compás; el 4 de abajo significa que la negra vale un tiempo.", "Which clef is this?": "¿Qué clave es esta?", "The curl wraps the G line: treble clef.": "La curva rodea la línea del sol: clave de sol.", "The two dots surround the F line: bass clef.": "Los dos puntos rodean la línea del fa: clave de fa.", "Which note sounds exactly the same pitch as {n}?": "¿Qué nota suena exactamente igual que {n}?", "{a} and {b} are enharmonic: same pitch, different spelling.": "{a} y {b} son enarmónicas: mismo sonido, distinta escritura.", "From {a} up to {b} is a...": "De {a} a {b} hay un...", "There is no key between {a} and {b}: a half step.": "No hay ninguna tecla entre {a} y {b}: medio tono.", "{a} to {b} skips one piano key: a whole step.": "De {a} a {b} se salta una tecla del piano: un tono entero.", "What does this sign do to a note?": "¿Qué hace este signo a una nota?", "{s} {r}.": "{s} {r}.", "raises the note a half step": "sube la nota medio tono", "lowers the note a half step": "baja la nota medio tono", "cancels a sharp or flat": "cancela un sostenido o bemol", "Which note is a whole step above {n}?": "¿Qué nota está un tono entero arriba de {n}?", "Which note is a half step above {n}?": "¿Qué nota está medio tono arriba de {n}?", "Count {s} from {a} and you land on {b}.": "Cuenta {s} desde {a} y llegas a {b}.", "two half steps": "dos medios tonos", "one half step": "un medio tono", "How many sharps or flats are in the key signature of {k}?": "¿Cuántos sostenidos o bemoles tiene la armadura de {k}?", "{k} has {l}.": "{k} tiene {l}.", "no sharps or flats": "sin sostenidos ni bemoles", "1 sharp": "1 sostenido", "Which of these is in the key signature of {k}?": "¿Cuál de estas está en la armadura de {k}?", "Which of these is NOT in the key signature of {k}?": "¿Cuál de estas NO está en la armadura de {k}?", "{k} uses {list}.": "{k} usa {list}.", "Sharps are added in order. After {a}, which sharp comes next?": "Los sostenidos se añaden en orden. Después de {a}, ¿cuál sigue?", "Flats are added in order. After {a}, which flat comes next?": "Los bemoles se añaden en orden. Después de {a}, ¿cuál sigue?", "The order is {list}.": "El orden es {list}.", "What is the highlighted piano key?": "¿Qué tecla del piano está marcada?", "That key is {n}. Middle C is C4; each octave starts on C.": "Esa tecla es {n}. El do central es C4; cada octava empieza en do.", "Tap {n} on the keyboard.": "Toca {n} en el teclado.", "{n} is the highlighted spot in the answer. White keys repeat C D E F G A B; black keys sit in groups of two and three.": "{n} es el punto marcado en la respuesta. Las teclas blancas repiten C D E F G A B; las negras van en grupos de dos y tres.", "Middle C is written as...": "El do central se escribe como...", "The C one octave above middle C is...": "El do una octava arriba del do central es...", "How many half steps are in one octave?": "¿Cuántos medios tonos hay en una octava?", "How many white keys are in one octave?": "¿Cuántas teclas blancas hay en una octava?", "Middle C is C4. An octave spans 12 half steps and 7 white keys.": "El do central es C4. Una octava abarca 12 medios tonos y 7 teclas blancas.", "Black keys have two names. One name for the highlighted key is...": "Las teclas negras tienen dos nombres. Un nombre para la tecla marcada es...", "That black key is {n} (its other name sounds the same).": "Esa tecla negra es {n} (su otro nombre suena igual).", "What does this symbol mean?": "¿Qué significa este símbolo?", "{s} means {term}: {meaning}.": "{s} significa {term}: {meaning}.", "Which term means \u201c{m}\u201d?": "¿Qué término significa \u201c{m}\u201d?", "What does {term} mean?": "¿Qué significa {term}?", "{term} means {meaning}.": "{term} significa {meaning}.", "That symbol": "Ese símbolo", "Sharp sign": "Signo de sostenido", "Flat sign": "Signo de bemol", "Natural sign": "Signo de becuadro", "Show counts": "Mostrar conteos", "Rhythm Rockers: rhythm lines, counts, and tap-along scores for your class": "Rhythm Rockers: líneas de ritmo, conteos y puntuaciones para tu clase", "Counts under each note and rest (1 e & a). Turn off to count on your own.": "Conteos debajo de cada nota y silencio (1 e y a). Apágalos para contar por tu cuenta.", "Class": "Clase", "Pick your class": "Elige tu clase", "Send my Rhythm Rockers results": "Enviar mis resultados de Rhythm Rockers", "Your Rhythm Rockers progress": "Tu progreso en Rhythm Rockers", "Lines checked": "Líneas marcadas", "best tap scores": "mejores puntuaciones", "average best": "promedio de mejores", "Unit": "Unidad", "line": "línea", "Rhythm Rockers for {c}": "Rhythm Rockers para {c}", "Open Rhythm Rockers from your class page so your results are labeled with your class, or pick your class below.": "Abre Rhythm Rockers desde la página de tu clase para que tus resultados lleven tu clase, o elige tu clase abajo.", "Type your name first so your teacher knows whose results these are.": "Escribe tu nombre primero para que tu maestro sepa de quién son estos resultados.", "Pick your class first.": "Elige tu clase primero.", "Practice a line first, then send your results.": "Practica una línea primero y luego envía tus resultados.", "Sending...": "Enviando...", "Sent. Your teacher has your Rhythm Rockers results.": "Enviado. Tu maestro tiene tus resultados de Rhythm Rockers.", "Saved on this device. It will send when the teacher connection is ready.": "Guardado en este dispositivo. Se enviará cuando la conexión del maestro esté lista.", "Rhythm results": "Resultados de ritmo", "Check rhythm results": "Ver resultados de ritmo", "No rhythm results yet.": "Aún no hay resultados de ritmo.", "Rhythm results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.": "Los resultados de ritmo aún no están configurados. Los resultados guardados en los dispositivos de los estudiantes se enviarán cuando se actualice la conexión del maestro.", "Practice rhythm lines, beat chart, pyramids, and unit questions from the Rhythm Rockers packet.": "Practica líneas de ritmo, tabla de pulsos, pirámides y preguntas de unidad del paquete Rhythm Rockers.", "Fingering Charts": "Tablas de digitación", "Tap your instrument to see its fingering chart.": "Toca tu instrumento para ver su tabla de digitación.", "Mellophone": "Melófono", "Mallet Percussion": "Percusión de teclado", "Euphonium (Bass Clef)": "Bombardino (clave de fa)", "Euphonium (Treble Clef)": "Bombardino (clave de sol)", "Same chart for alto, tenor, and baritone saxophone.": "La misma tabla para saxofón alto, tenor y barítono.", "Mellophone uses the French horn chart.": "El melófono usa la tabla de trompa.", "Treble clef euphonium reads the trumpet chart.": "El bombardino en clave de sol lee la tabla de trompeta.", "Tap tempo": "Tempo por toque", "Beats per bar": "Pulsos por compás", "Subdivision": "Subdivisión", "Sound": "Sonido", "Volume": "Volumen", "Start": "Iniciar", "Quarter": "Negra", "Eighths": "Corcheas", "Triplets": "Tresillos", "Sixteenths": "Semicorcheas", "Click": "Clic", "Woodblock": "Bloque de madera", "Beep": "Bip", "Jazz Improv": "Improvisación de jazz", "‹ Jazz Band": "‹ Banda de Jazz", "Pick a tune and your instrument. The chord changes are in your key; the real backing track plays below your part in concert pitch.": "Elige un tema y tu instrumento. Los acordes están en tu tonalidad; la pista real suena debajo de tu parte en tono de concierto.", "Tune": "Tema", "Chord changes in your key": "Acordes en tu tonalidad", "Your key": "Tu tonalidad", "Scale hint": "Escala sugerida", "bars": "compases", "Swing": "Swing", "Bossa nova": "Bossa nova", "Funk": "Funk", "Modal swing": "Swing modal", "Ballad": "Balada", "bass clef": "clave de fa", "Trumpet": "Trompeta", "Jazz improv: chord changes and backing tracks to solo over": "Improvisación de jazz: acordes y pistas para tocar tu solo", "Real backing track": "Pista real de acompañamiento", "Open in YouTube": "Abrir en YouTube", "Alternate backing track": "Pista alternativa", "faster": "más rápida", "alternate version": "versión alternativa", "funk vamp": "vamp de funk", "Drums": "Batería", "Bass Trombone": "Trombón bajo", "concert": "concierto", "Drums: concert chart — follow the form and feel of the track.": "Batería: acordes en tono de concierto — sigue la forma y el estilo de la pista.", "play-along page": "página para tocar encima", "fast": "rápida", "brushes": "escobillas", "The backing track plays below your part in concert key: read the chart above in your key and play along. If the player does not load, use Open in YouTube.": "La pista suena debajo de tu parte en tono de concierto: lee los acordes de arriba en tu tonalidad y toca encima. Si el reproductor no carga, usa Abrir en YouTube.", "Note: the real track's final A section varies slightly from the chart above.": "Nota: la sección A final de la pista real varía un poco de los acordes de arriba.", "Note: in the real track, bars 9-12 are Dm7 G7 instead of Dm7.": "Nota: en la pista real, los compases 9-12 son Dm7 G7 en vez de Dm7."}};
+var I18N={es:{"Practice": "Práctica", "Teacher": "Maestro", "Your band practice, in one place.": "Tu práctica de banda, en un solo lugar.", "Type your name below.": "Escribe tu nombre abajo.", "Tap your class to find your music.": "Toca tu clase para encontrar tu música.", "Open your piece, listen, and practice. Tap a note to start there. Loop a tricky spot.": "Abre tu pieza, escucha y practica. Toca una nota para empezar ahí. Repite en bucle la parte difícil.", "Tap Record, then Submit.": "Toca Grabar y luego Enviar.", "Your name": "Tu nombre", "First and last name": "Nombre y apellido", "% speed": "% de velocidad", "Choose your class": "Elige tu clase", "‹ All classes": "‹ Todas las clases", "Classes": "Clases", "Tap your class to see its music.": "Toca tu clase para ver su música.", "Nothing here yet.": "Nada aquí todavía.", "Nothing here yet. Your teacher adds music in the Teacher tab.": "Nada aquí todavía. Tu maestro añade música en la pestaña Maestro.", "No pieces yet. Your teacher adds them in the Teacher tab.": "Aún no hay piezas. Tu maestro las añade en la pestaña Maestro.", "Not sorted by class yet": "Aún sin clasificar", " piece": " pieza", " pieces": " piezas", "‹ All pieces": "‹ Todas las piezas", "‹ Back to Tools": "‹ Volver a Herramientas", "Score": "Partitura", "Parts and sound": "Partes y sonido", "No sound?": "¿Sin sonido?", "Restart": "Reiniciar", "Metronome": "Metrónomo", "Speed": "Velocidad", "Tempo": "Tempo", "Start at measure": "Empezar en el compás", "Count-in": "Conteo", "Loop": "Bucle", "from m.": "desde el compás", "to m.": "hasta el compás", "Play": "Reproducir", "Pause": "Pausa", "Record": "Grabar", "Stop": "Parar", "Recording": "Grabando", "More": "Más", "Less": "Menos", "Your recording": "Tu grabación", "Note to your teacher (optional)": "Nota para tu maestro (opcional)", "Save recording to turn in": "Guardar grabación para entregar", "Submit": "Enviar", "Turned in": "Entregado", "Save a copy": "Guardar una copia", "Record again": "Grabar de nuevo", "Close": "Cerrar", "Listen first. Submit sends this recording straight to your teacher.": "Escucha primero. Enviar manda esta grabación directamente a tu maestro.", "Listen first. Then save the recording and hand it in the way your teacher asked.": "Escucha primero. Luego guarda la grabación y entrégala como te indicó tu maestro.", "Opening...": "Abriendo...", "This piece has no music file yet.": "Esta pieza aún no tiene archivo de música.", "This piece could not be opened. Check the internet connection and try again.": "No se pudo abrir esta pieza. Revisa la conexión a internet e inténtalo de nuevo.", "Loading the instrument sound...": "Cargando el sonido del instrumento...", "The instrument sound is still downloading. A plain tone plays until it is ready.": "El sonido del instrumento aún se está descargando. Mientras tanto suena un tono simple.", "The real instrument sound could not load, so a plain tone is playing. Check the internet connection.": "No se pudo cargar el sonido real del instrumento, así que suena un tono simple. Revisa la conexión a internet.", "The instrument samples were silent on this device, so a plain tone is playing instead. Please tell your teacher.": "Las muestras del instrumento no sonaron en este dispositivo, así que suena un tono simple. Avísale a tu maestro.", "Recording is not available here. Open this page from its https web address in Chrome, Safari, Edge or Firefox.": "La grabación no está disponible aquí. Abre esta página desde su dirección web https en Chrome, Safari, Edge o Firefox.", "Recording. Play after the count-in. Headphones keep the backing track out of your recording.": "Grabando. Toca después del conteo. Los audífonos evitan que la pista de acompañamiento se grabe.", "Recording. Tap Stop when you finish.": "Grabando. Toca Parar cuando termines.", "The microphone is blocked. Allow microphone access for this site in your browser settings, then tap Record again.": "El micrófono está bloqueado. Permite el acceso al micrófono para este sitio en los ajustes del navegador y luego toca Grabar de nuevo.", "Type your name first so your teacher knows whose recording this is.": "Escribe tu nombre primero para que tu maestro sepa de quién es esta grabación.", "Type your name first.": "Escribe tu nombre primero.", "Sending to your teacher...": "Enviando a tu maestro...", "Turned in. Your teacher has your recording.": "Entregado. Tu maestro ya tiene tu grabación.", "✓ Turned in — your teacher has your recording.": "✓ Entregado — tu maestro tiene tu grabación.", "It did not send. Check your internet connection and tap Submit again, or use Save a copy and give the file to your teacher.": "No se envió. Revisa tu conexión a internet y toca Enviar de nuevo, o usa Guardar una copia y dale el archivo a tu maestro.", "The recording could not be read. Record again.": "No se pudo leer la grabación. Graba de nuevo.", "Checking for pieces from your teacher...": "Buscando piezas de tu maestro...", "The pieces in your teacher's Drive folder could not be reached. Check the internet connection and reload.": "No se pudo acceder a las piezas en la carpeta de Drive de tu maestro. Revisa tu conexión a internet y recarga la página.", "Tapping notes did not work on this score. Tell your teacher, and use Start at measure below for now.": "Tocar las notas no funcionó en esta partitura. Avísale a tu maestro y usa Empezar en el compás por ahora.", "Plays back": "Reproduce", "Example": "Ejemplo", "Feedback from your teacher": "Comentarios de tu maestro", "Sound: ": "Sonido: ", "Sounds ": "Sonidos ", "ready": "listo", "loading": "cargando", "plain tone": "tono simple", "off": "apagado", "This piece has {n} measures": "Esta pieza tiene {n} compases", " at ": " a ", "All parts": "Todas las partes", "Only ": "Solo ", "Show on the page": "Mostrar en la página", "Untick Hear to mute a part, for example your own, and play it yourself.": "Desmarca Escuchar para silenciar una parte, por ejemplo la tuya, y tocarla tú mismo.", "Hear": "Escuchar", "Percussion": "Percusión", "Sound for ": "Sonido de ", "Playing a test tone...": "Reproduciendo un tono de prueba...", "This is a preview inside another app, where recording and real instrument sounds are blocked; open the hub from its web link.": "Esto es una vista previa dentro de otra app, donde la grabación y los sonidos reales de los instrumentos están bloqueados; abre el centro desde su enlace web.", "Sample player missing.": "Falta el reproductor de muestras.", "Sound check: a test tone just played (engine {e}, signal {s}{d}).{i}{l} If you heard nothing, your device is muting it: turn off Silent mode, raise the media volume, and check Bluetooth or headphones.": "Prueba de sonido: acaba de sonar un tono de prueba (motor {e}, señal {s}{d}).{i}{l} Si no escuchaste nada, tu dispositivo lo está silenciando: desactiva el modo Silencio, sube el volumen multimedia y revisa el Bluetooth o los audífonos.", ", samples silent": ", muestras en silencio", "Instrument: ": "Instrumento: ", " loaded": " cargado", " not loaded yet": " aún no cargado", "Sound check failed: engine {e}, no signal.": "La prueba de sonido falló: motor {e}, sin señal.", "Send this exact message to your teacher.": "Envía este mensaje exacto a tu maestro.", "Saved as \"{f}\". ": "Guardado como \"{f}\". ", "Now upload that file to the assignment your teacher posted.": "Ahora sube ese archivo a la tarea que publicó tu maestro.", "Now send that file to your teacher.": "Ahora envía ese archivo a tu maestro.", "chosen by your teacher": "elegido por tu maestro", "matched to the part names": "según los nombres de las partes", "chosen by you": "elegido por ti", "loads on Play": "carga al reproducir", "Flute": "Flauta", "Piccolo": "Flautín", "Oboe": "Oboe", "Clarinet": "Clarinete", "Bassoon": "Fagot", "Soprano sax": "Saxofón soprano", "Alto sax": "Saxofón alto", "Tenor sax": "Saxofón tenor", "Bari sax": "Saxofón barítono", "Trumpet": "Trompeta", "French horn": "Trompa", "Trombone or euphonium": "Trombón o bombardino", "Tuba": "Tuba", "Violin": "Violín", "Viola": "Viola", "Cello": "Violoncello", "String bass": "Contrabajo", "Piano": "Piano", "Xylophone": "Xilófono", "Marimba": "Marimba", "Bells": "Campanas", "Vibraphone": "Vibráfono", "Timpani": "Timbales", "Guitar": "Guitarra", "Recorder": "Flauta dulce", "Voice": "Voz", "English horn": "Corno inglés", "Muted trumpet": "Trompeta con sordina", "Harp": "Arpa", "Chimes": "Campanas tubulares", "Celesta": "Celesta", "Organ": "Órgano", "Electric bass": "Bajo eléctrico", "Steel-string guitar": "Guitarra de cuerdas de acero", "String section": "Sección de cuerdas", "Brass section": "Sección de metales", "Concert pitch: ": "Tono de concierto: ", "Valves": "Válvulas", "Open": "Abierta", "Slide position": "Posición de la vara", "This note is outside the slide chart.": "Esta nota está fuera de la tabla de posiciones.", "Fingerings for this instrument are not in the hub yet. Ask your teacher.": "Las digitaciones para este instrumento aún no están en el centro. Pregúntale a tu maestro.", "Thumb": "Pulgar", "Left hand": "Mano izquierda", "Right hand": "Mano derecha", "Octave key": "Llave de octava", "Eb key": "Llave Eb", "G# key": "Llave Sol#", "low C key": "Llave Do grave", "low C# key": "Llave Do# grave", "LH pinky": "Meñique izq.", "RH pinky": "Meñique der.", "Side key": "Llave lateral", "Palm-key notes are not in the hub yet. Ask your teacher.": "Las notas de las llaves de palma aún no están en el centro. Pregúntale a tu maestro.", "This note is outside the fingering chart.": "Esta nota está fuera de la tabla de digitaciones.", " part": " parte", " parts": " partes", "Sight Reading": "Lectura a primera vista", "Pick your instrument and get a short new excerpt to read and play.": "Elige tu instrumento y recibe un fragmento corto y nuevo para leer y tocar.", "Instrument": "Instrumento", "Sight reading is for pitched instruments for now.": "La lectura a primera vista es por ahora solo para instrumentos melódicos.", "New excerpt": "Nuevo fragmento", "‹ Home": "‹ Inicio", "Key: ": "Tonalidad: ", "Trombone": "Trombón", "Euphonium": "Bombardino", "Time signature": "Compás", "Concert key": "Tonalidad de concierto", "Any": "Cualquiera", "Habits": "Hábitos", "Choose your instrument.": "Elige tu instrumento.", "Video lessons and play-along tracks for Habits of a Successful Beginner Band Musician, from GIA Publications.": "Lecciones en video y pistas de acompañamiento de Habits of a Successful Beginner Band Musician, de GIA Publications.", "Tap a video to open the GIA video list, then tap WATCH next to that exercise.": "Toca un video para abrir la lista de videos de GIA y luego toca WATCH junto a ese ejercicio.", "The video page also offers a downloadable Clarinet Fingering Chart.": "La página del video también ofrece una tabla de digitación de clarinete descargable.", "‹ Back to Habits": "‹ Volver a Hábitos", "A few numbers are not listed on GIA's page: #25, #30, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.", "Exercises 1–50": "Ejercicios 1–50", "Exercises 51–100": "Ejercicios 51–100", "Clarinet Register Prep": "Preparación de registro de clarinete", "Exercises 101–150": "Ejercicios 101–150", "Basic Daily Warmup": "Calentamiento diario básico", "Intermediate Daily Warmup": "Calentamiento diario intermedio", "Exercises 151–197": "Ejercicios 151–197", "Clarinet Clinics": "Clínicas de clarinete", "Alto Saxophone": "Saxofón alto", "Alto Sax Clinics": "Clínicas de saxofón alto", "Advanced Daily Warmup": "Calentamiento diario avanzado", "The video page also offers a downloadable Alto Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón alto descargable.", "Trombone Clinics": "Clínicas de trombón", "The video page also offers a downloadable Trombone Position Chart.": "La página del video también ofrece una tabla de posiciones de trombón descargable.", "More instruments": "Más instrumentos", "Bass Clarinet": "Clarinete bajo", "Tenor Saxophone": "Saxofón tenor", "Baritone Saxophone": "Saxofón barítono", "French Horn": "Corno francés", "Baritone TC": "Barítono TC", "Keyboard Percussion": "Percusión de teclado", "Bass": "Bajo", "Electric Bass": "Bajo eléctrico", "Flute Clinics": "Clínicas de flauta", "Oboe Clinics": "Clínicas de oboe", "Bassoon Clinics": "Clínicas de fagot", "Bass Clarinet Clinics": "Clínicas de clarinete bajo", "Tenor Sax Clinics": "Clínicas de saxofón tenor", "Baritone Sax Clinics": "Clínicas de saxofón barítono", "Trumpet Clinics": "Clínicas de trompeta", "Euphonium Clinics": "Clínicas de bombardino", "Tuba Clinics": "Clínicas de tuba", "Percussion Clinics": "Clínicas de percusión", "Keyboard Percussion Clinics": "Clínicas de percusión de teclado", "Bass Clarinet Register Prep": "Preparación de registro de clarinete bajo", "Percussion Rudiments Intro": "Introducción a los rudimentos de percusión", "Percussion Rudiments": "Rudimentos de percusión", "Accessory Percussion": "Percusión accesoria", "A few numbers are not listed on GIA's page: #25, #30, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #186a, #186b.", "A few numbers are not listed on GIA's page: #25, #30, #58b, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #181b, #186a, #186b.": "Algunos números no aparecen en la página de GIA: #25, #30, #58b, #106a, #106b, #107, #141a, #155a, #155b, #164, #181a, #181b, #186a, #186b.", "The video page also offers a downloadable Flute Fingering Chart.": "La página del video también ofrece una tabla de digitación de flauta descargable.", "The video page also offers a downloadable Oboe Fingering Chart.": "La página del video también ofrece una tabla de digitación de oboe descargable.", "The video page also offers a downloadable Bassoon Fingering Chart.": "La página del video también ofrece una tabla de digitación de fagot descargable.", "The video page also offers a downloadable Bass Clarinet Fingering Chart.": "La página del video también ofrece una tabla de digitación de clarinete bajo descargable.", "The video page also offers a downloadable Tenor Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón tenor descargable.", "The video page also offers a downloadable Baritone Sax Fingering Chart.": "La página del video también ofrece una tabla de digitación de saxofón barítono descargable.", "The video page also offers a downloadable Trumpet Fingering Chart.": "La página del video también ofrece una tabla de digitación de trompeta descargable.", "The video page also offers a downloadable French Horn Fingering Chart.": "La página del video también ofrece una tabla de digitación de corno francés descargable.", "The video page also offers a downloadable Euphonium Fingering Chart.": "La página del video también ofrece una tabla de digitación de bombardino descargable.", "The video page also offers a downloadable Baritone (TC) Fingering Chart.": "La página del video también ofrece una tabla de digitación de barítono (TC) descargable.", "The video page also offers a downloadable Tuba Fingering Chart.": "La página del video también ofrece una tabla de digitación de tuba descargable.", "The video page also offers a downloadable Mallet Note Chart.": "La página del video también ofrece una tabla de notas de mazo descargable.", "If a video feels too slow or too fast, tap the three-dot button in the player and choose Playback speed.": "Si un video se siente demasiado lento o rápido, toca el botón de tres puntos del reproductor y elige Velocidad de reproducción.", "If a video link won't open, view this page in Safari or Chrome instead.": "Si un enlace de video no se abre, mira esta página en Safari o Chrome.", "Habits videos": "Videos de Habits", "instruments": "instrumentos", "Tap Record, play the exercise, then tap Stop.": "Toca Grabar, toca el ejercicio y luego toca Detener.", "Keep this page open while you record — switching apps can stop the recording.": "Mantén esta página abierta mientras grabas — cambiar de aplicación puede detener la grabación.", "Warm-Ups": "Calentamientos", "Tools": "Herramientas", "Practice tools for the band room.": "Herramientas de práctica para la sala de banda.", "Tuning Worksheets": "Hojas de trabajo de afinación", "The worksheets the tuner is built from — open or download a copy.": "Las hojas de trabajo en las que se basa el afinador: ábrelas o descárgalas.", "Note Trainer": "Entrenador de notas", "Band Tuner": "Afinador de banda", "Practice fingerings with note-reading and microphone modes, plus tuning tools.": "Practica digitaciones con modos de lectura de notas y micrófono, además de herramientas de afinación.", "Rhythm Rockers": "Rhythm Rockers", "Note Reader": "Lector de Notas", "Read notes in treble clef and bass clef.": "Lee notas en clave de sol y clave de fa.", "Note Reader: treble and bass clef note names": "Lector de Notas: nombres de notas en clave de sol y fa", "What note is this?": "¿Qué nota es esta?", "Treble clef": "Clave de sol", "Bass clef": "Clave de fa", "Both clefs": "Ambas claves", "Include sharps and flats": "Incluir sostenidos y bemoles", "Flat": "Bemol", "Natural": "Natural", "Sharp": "Sostenido", "Correct! That note is {n}.": "¡Correcto! Esa nota es {n}.", "Not quite. That note is {n}.": "Casi. Esa nota es {n}.", "Next note": "Siguiente nota", "Score": "Puntuación", "Streak": "Racha", "Best streak": "Mejor racha", "Accuracy": "Precisión", "Attempts": "Intentos", "Grade": "Calificación", "Excellent": "Excelente", "Good": "Bien", "Fair": "Regular", "Keep practicing": "Sigue practicando", "Your Note Reader session": "Tu sesión de Lector de Notas", "Answer a note first, then send your results.": "Responde una nota primero y luego envía tus resultados.", "Send my Note Reader results": "Enviar mis resultados de Lector de Notas", "Sent. Your teacher has your Note Reader results.": "Enviado. Tu maestro tiene tus resultados de Lector de Notas.", "Note Reader for {c}": "Lector de Notas para {c}", "Open Note Reader from your class page so your results are labeled with your class, or pick your class below.": "Abre Lector de Notas desde la página de tu clase para que tus resultados lleven tu clase, o elige tu clase abajo.", "Note Reader results": "Resultados de Lector de Notas", "Check note reader results": "Ver resultados de Lector de Notas", "No note reader results yet.": "Aún no hay resultados de Lector de Notas.", "Note Reader results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.": "Los resultados de Lector de Notas aún no están configurados. Los resultados guardados en los dispositivos de los estudiantes se enviarán cuando se actualice la conexión del maestro.", "Reset session": "Reiniciar sesión", "Last line": "Última línea", "hit": "aciertos", "near": "casi", "missed": "falladas", "extra taps": "toques extra", "Learn": "Aprender", "Type counts": "Escribir conteos", "Play it": "Tócalo", "Prove you can count it, or prove you can play it.": "Demuestra que puedes contarlo, o demuestra que puedes tocarlo.", "Type the count under each note and rest. Rests count in parentheses, like (2). Use + or & for the and.": "Escribe el conteo debajo de cada nota y silencio. Los silencios cuentan entre paréntesis, como (2). Usa + o & para el «y».", "Check my counts": "Revisar mis conteos", "Send my typed counts": "Enviar mis conteos escritos", "Clear answers": "Borrar respuestas", "Type counts for Unit {u} line {l}": "Escribe los conteos de la Unidad {u} línea {l}", "Open a rhythm line above first.": "Abre primero una línea de ritmo arriba.", "Counts score": "Puntuación de conteos", "Best": "Mejor", "Fix the red ones and check again.": "Corrige los rojos y revisa otra vez.", "All counts correct. Nice counting!": "Todos los conteos correctos. ¡Buen conteo!", "Check your counts first, then send them.": "Revisa tus conteos primero y luego envíalos.", "Sent. Your teacher has your typed counts.": "Enviado. Tu maestro tiene tus conteos escritos.", "Record playing this rhythm": "Grabar tocando este ritmo", "Clap it or play it on your instrument. You get a 4-click count-in at the line tempo.": "Apláudelo o tócalo en tu instrumento. Tendrás una cuenta de 4 clics al tempo de la línea.", "Count-in... get ready.": "Cuenta de entrada... prepárate.", "Recording. Play the rhythm now. Tap Stop when you finish.": "Grabando. Toca el ritmo ahora. Toca Parar cuando termines.", "Listen back, then send it to your teacher. Your teacher grades the recording.": "Escúchala y luego envíala a tu maestro. Tu maestro califica la grabación.", "Send recording to my teacher": "Enviar grabación a mi maestro", "Record again": "Grabar otra vez", "Save a copy": "Guardar una copia", "Record your rhythm first, then send it.": "Graba tu ritmo primero y luego envíalo.", "It did not send. Check your internet connection and tap Send again, or use Save a copy.": "No se envió. Revisa tu conexión a internet y toca Enviar otra vez, o usa Guardar una copia.", "note": "nota", "rest": "silencio", "tied": "ligada", "Treble clef": "Clave de sol", "Bass clef": "Clave de fa", "Show counts": "Mostrar conteos", "Rhythm Rockers: rhythm lines, counts, and tap-along scores for your class": "Rhythm Rockers: líneas de ritmo, conteos y puntuaciones para tu clase", "Counts under each note and rest (1 e & a). Turn off to count on your own.": "Conteos debajo de cada nota y silencio (1 e y a). Apágalos para contar por tu cuenta.", "Class": "Clase", "Pick your class": "Elige tu clase", "Send my Rhythm Rockers results": "Enviar mis resultados de Rhythm Rockers", "Your Rhythm Rockers progress": "Tu progreso en Rhythm Rockers", "Lines checked": "Líneas marcadas", "best tap scores": "mejores puntuaciones", "average best": "promedio de mejores", "Unit": "Unidad", "line": "línea", "Rhythm Rockers for {c}": "Rhythm Rockers para {c}", "Open Rhythm Rockers from your class page so your results are labeled with your class, or pick your class below.": "Abre Rhythm Rockers desde la página de tu clase para que tus resultados lleven tu clase, o elige tu clase abajo.", "Type your name first so your teacher knows whose results these are.": "Escribe tu nombre primero para que tu maestro sepa de quién son estos resultados.", "Pick your class first.": "Elige tu clase primero.", "Practice a line first, then send your results.": "Practica una línea primero y luego envía tus resultados.", "Sending...": "Enviando...", "Sent. Your teacher has your Rhythm Rockers results.": "Enviado. Tu maestro tiene tus resultados de Rhythm Rockers.", "Saved on this device. It will send when the teacher connection is ready.": "Guardado en este dispositivo. Se enviará cuando la conexión del maestro esté lista.", "Rhythm results": "Resultados de ritmo", "Check rhythm results": "Ver resultados de ritmo", "No rhythm results yet.": "Aún no hay resultados de ritmo.", "Rhythm results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.": "Los resultados de ritmo aún no están configurados. Los resultados guardados en los dispositivos de los estudiantes se enviarán cuando se actualice la conexión del maestro.", "Practice rhythm lines, beat chart, pyramids, and unit questions from the Rhythm Rockers packet.": "Practica líneas de ritmo, tabla de pulsos, pirámides y preguntas de unidad del paquete Rhythm Rockers.", "Fingering Charts": "Tablas de digitación", "Tap your instrument to see its fingering chart.": "Toca tu instrumento para ver su tabla de digitación.", "Mellophone": "Melófono", "Mallet Percussion": "Percusión de teclado", "Euphonium (Bass Clef)": "Bombardino (clave de fa)", "Euphonium (Treble Clef)": "Bombardino (clave de sol)", "Same chart for alto, tenor, and baritone saxophone.": "La misma tabla para saxofón alto, tenor y barítono.", "Mellophone uses the French horn chart.": "El melófono usa la tabla de trompa.", "Treble clef euphonium reads the trumpet chart.": "El bombardino en clave de sol lee la tabla de trompeta.", "Tap tempo": "Tempo por toque", "Beats per bar": "Pulsos por compás", "Subdivision": "Subdivisión", "Sound": "Sonido", "Volume": "Volumen", "Start": "Iniciar", "Quarter": "Negra", "Eighths": "Corcheas", "Triplets": "Tresillos", "Sixteenths": "Semicorcheas", "Click": "Clic", "Woodblock": "Bloque de madera", "Beep": "Bip", "Jazz Improv": "Improvisación de jazz", "‹ Jazz Band": "‹ Banda de Jazz", "Pick a tune and your instrument. The chord changes are in your key; the real backing track plays below your part in concert pitch.": "Elige un tema y tu instrumento. Los acordes están en tu tonalidad; la pista real suena debajo de tu parte en tono de concierto.", "Tune": "Tema", "Chord changes in your key": "Acordes en tu tonalidad", "Your key": "Tu tonalidad", "Scale hint": "Escala sugerida", "bars": "compases", "Swing": "Swing", "Bossa nova": "Bossa nova", "Funk": "Funk", "Modal swing": "Swing modal", "Ballad": "Balada", "bass clef": "clave de fa", "Trumpet": "Trompeta", "Jazz improv: chord changes and backing tracks to solo over": "Improvisación de jazz: acordes y pistas para tocar tu solo", "Real backing track": "Pista real de acompañamiento", "Open in YouTube": "Abrir en YouTube", "Alternate backing track": "Pista alternativa", "faster": "más rápida", "alternate version": "versión alternativa", "funk vamp": "vamp de funk", "Drums": "Batería", "Bass Trombone": "Trombón bajo", "concert": "concierto", "Drums: concert chart — follow the form and feel of the track.": "Batería: acordes en tono de concierto — sigue la forma y el estilo de la pista.", "play-along page": "página para tocar encima", "fast": "rápida", "brushes": "escobillas", "The backing track plays below your part in concert key: read the chart above in your key and play along. If the player does not load, use Open in YouTube.": "La pista suena debajo de tu parte en tono de concierto: lee los acordes de arriba en tu tonalidad y toca encima. Si el reproductor no carga, usa Abrir en YouTube.", "Note: the real track's final A section varies slightly from the chart above.": "Nota: la sección A final de la pista real varía un poco de los acordes de arriba.", "Note: in the real track, bars 9-12 are Dm7 G7 instead of Dm7.": "Nota: en la pista real, los compases 9-12 son Dm7 G7 en vez de Dm7."}};
 function tr(s){var d=I18N[LANG];return d&&d[s]?d[s]:s;}
 var CLASS_ES={'Marching Band':'Banda de Marcha','Symphonic Band':'Banda Sinfónica','Beginning Band':'Banda Principiante','Jazz Band':'Banda de Jazz','Percussion Ensemble':'Conjunto de Percusión','Section Leaders':'Líderes de Sección','Regionals & Scales':'Regionales y Escalas','Flat Warmup':'Calentamiento Flat'};
 function classLabel(c){return LANG==='es'?(CLASS_ES[c]||c):c;}
@@ -6464,7 +6409,7 @@ function applyLang(){
   for(var j=0;j<phs.length;j++){phs[j].placeholder=tr(phs[j].getAttribute('data-i18n-ph'));}
   $('langBtn').textContent=LANG==='es'?'English':'Español';
   if(S.piece){$('tempoLbl').textContent=tr($('tempo').max==='150'?'Speed':'Tempo');$('playBtn').textContent=tr(P.playing?'Pause':'Play');$('recLbl').textContent=tr(R.live?'Stop':'Record');if(T)$('posLbl').textContent=mLbl(T.occ[P.oi].number);showPieceFeedback(S.piece);}if(habitEx){$('habitRecLbl').textContent=tr(R.live?'Stop':'Record');}
-  renderLibrary();if(!$('vClasses').hidden)renderClasses();if(!$('vSight').hidden)renderSight();if(!$('vImprov').hidden)renderImprov();if(!$('vToolRhythm').hidden){renderRhythmContext();if(rrMode==='type')rrRenderTyped(true);}if(!$('vToolNoteReader').hidden)nrRenderContext();if(!$('vToolTheory').hidden)twRenderLang();
+  renderLibrary();if(!$('vClasses').hidden)renderClasses();if(!$('vSight').hidden)renderSight();if(!$('vImprov').hidden)renderImprov();if(!$('vToolRhythm').hidden){renderRhythmContext();if(rrMode==='type')rrRenderTyped(true);}if(!$('vToolNoteReader').hidden)nrRenderContext();
 }
 
 var DB={open:function(){return new Promise(function(res,rej){try{var r=indexedDB.open('practice-hub',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});},
@@ -7226,15 +7171,15 @@ function renderPdf(p){
 }
 
 /* ---------- views ---------- */
-var TOOL_VIEWS=['vToolMetro','vToolFingering','vToolTuner','vToolNoteTrainer','vToolNoteReader','vToolTheory','vToolWorksheets','vToolRhythm'];
+var TOOL_VIEWS=['vToolMetro','vToolFingering','vToolTuner','vToolNoteTrainer','vToolNoteReader','vToolWorksheets','vToolRhythm'];
 function show(view){
   if(view!=='vTools'&&TOOL_VIEWS.indexOf(view)<0)mStop();
   ['vLibrary','vPiece','vTeacher','vClasses','vSight','vImprov','vHabits','vTools'].concat(TOOL_VIEWS).forEach(function(v){$(v).hidden=v!==view;});
   $('transport').hidden=view!=='vPiece';
   if(view==='vPiece')setTransMore(false);
-  $('tabPractice').classList.toggle('on',view==='vLibrary'||view==='vPiece'||view==='vClasses'||view==='vSight'||view==='vImprov'||(view==='vToolRhythm'&&!!rrFromClass)||(view==='vToolNoteReader'&&!!nrFromClass)||(view==='vToolTheory'&&!!twFromClass));
+  $('tabPractice').classList.toggle('on',view==='vLibrary'||view==='vPiece'||view==='vClasses'||view==='vSight'||view==='vImprov'||(view==='vToolRhythm'&&!!rrFromClass)||(view==='vToolNoteReader'&&!!nrFromClass));
   $('tabTeacher').classList.toggle('on',view==='vTeacher');
-  $('tabTools').classList.toggle('on',view==='vTools'||(TOOL_VIEWS.indexOf(view)>=0&&!(view==='vToolRhythm'&&rrFromClass)&&!(view==='vToolNoteReader'&&nrFromClass)&&!(view==='vToolTheory'&&twFromClass)));
+  $('tabTools').classList.toggle('on',view==='vTools'||(TOOL_VIEWS.indexOf(view)>=0&&!(view==='vToolRhythm'&&rrFromClass)&&!(view==='vToolNoteReader'&&nrFromClass)));
   window.scrollTo(0,0);
 }
 $('tabTools').addEventListener('click',function(){show('vTools');});
@@ -7244,7 +7189,6 @@ function openToolPage(view){
   else if(view==='vToolTuner')tunInit();
   else if(view==='vToolNoteTrainer')renderNoteTrainer();
   else if(view==='vToolNoteReader'){nrFromClass=null;renderNoteReader();}
-  else if(view==='vToolTheory'){twFromClass=null;renderTheoryWorksheets();}
   else if(view==='vToolWorksheets')renderWorksheets();
   else if(view==='vToolRhythm'){rrFromClass=null;renderRhythmRockers();}
 }
@@ -7310,9 +7254,6 @@ function renderClasses(){
     var nrb=h('button',{className:'piece',type:'button'},h('b',null,tr('Note Reader')),h('span',{className:'n'},tr('Note Reader: treble and bass clef note names')));
     nrb.addEventListener('click',function(){openNoteReader(classSel);});
     box.appendChild(nrb);
-    var twb=h('button',{className:'piece',type:'button'},h('b',null,tr('Theory Worksheets')),h('span',{className:'n'},tr('Theory Worksheets: notation, basics, keyboard, symbols and terms')));
-    twb.addEventListener('click',function(){openTheoryWorksheets(classSel);});
-    box.appendChild(twb);
   }
   if(!inC.length)box.appendChild(h('p',{className:'muted'},tr('Nothing here yet. Your teacher adds music in the Teacher tab.')));
   if(classSel==='Jazz Band'){
@@ -9843,695 +9784,7 @@ function rrRecSend(){
     rrRecStatus(tr('It did not send. Check your internet connection and tap Send again, or use Save a copy.'),true);};
   fr.readAsDataURL(rrRec.take.blob);
 }
-/* ---------- theory worksheets (build 82, SVG notation build 83) ---------- */
-/* Original interactive worksheets: Notation, Basics, Keyboard,
-   Symbols & Terms. Exercises written fresh for the hub; generic
-   music-theory facts only, no workbook content reproduced. */
-var TW_UNITS=[
-  {id:'notation',label:'Notation'},
-  {id:'basics',label:'Basics'},
-  {id:'keyboard',label:'Keyboard'},
-  {id:'symbols',label:'Symbols & Terms'}
-];
-var TW_PER_SHEET=10;
-function twShuffle(a,rng){
-  rng=rng||Math.random;a=a.slice();
-  for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}
-  return a;
-}
-function twPick(a,rng){rng=rng||Math.random;return a[Math.floor(rng()*a.length)];}
-function twChoices(correct,distractors,rng){
-  var seen={},out=[correct];
-  seen[typeof correct==='object'?correct.t:String(correct)]=1;
-  twShuffle(distractors,rng).forEach(function(d){
-    var k=typeof d==='object'?d.t:String(d);
-    if(out.length<4&&!seen[k]){seen[k]=1;out.push(d);}
-  });
-  out=twShuffle(out,rng);
-  return {choices:out,answer:out.indexOf(correct)};
-}
-function twBeatLabel(b){
-  var whole=Math.floor(b),frac=b-whole;
-  var f=frac===0.5?'1/2':frac===0.25?'1/4':frac===0.75?'3/4':'';
-  if(whole&&f)return whole+' '+f;
-  if(f)return f;
-  return String(whole);
-}
-var TW_NOTES=[
-  {name:'whole note',code:'w',beats:4},
-  {name:'half note',code:'h',beats:2},
-  {name:'quarter note',code:'q',beats:1},
-  {name:'eighth note',code:'e',beats:0.5},
-  {name:'sixteenth note',code:'s',beats:0.25}
-];
-var TW_RESTS=[
-  {name:'whole rest',code:'w',beats:4},
-  {name:'half rest',code:'h',beats:2},
-  {name:'quarter rest',code:'q',beats:1},
-  {name:'eighth rest',code:'e',beats:0.5},
-  {name:'sixteenth rest',code:'s',beats:0.25}
-];
-function twBeatChoices(beats,rng){
-  var pool=[4,3,2,1.5,1,0.75,0.5,0.25].filter(function(b){return b!==beats;});
-  return twChoices(twBeatLabel(beats),pool.map(twBeatLabel),rng);
-}
-function twNotationQ(kind,level,rng){
-  var q;
-  if(kind==='value'||kind==='restValue'){
-    var bank=kind==='value'?TW_NOTES:TW_RESTS;
-    var pool=level==='A'?bank.slice(0,4):bank;
-    var n=twPick(pool,rng),c=twBeatChoices(n.beats,rng);
-    q={promptKey:kind==='value'?'How many beats does this note get in 4/4?':'How many beats of silence does this rest get in 4/4?',
-      visual:(kind==='value'?musNoteSvg(n.code,false,n.name):musRestSvg(n.code,n.name)),visualIsSvg:true,choices:c.choices,answer:c.answer,
-      explainKey:'That is a {n}. It gets {b} beat(s) in 4/4.',
-      explainVars:{n:n.name,b:twBeatLabel(n.beats)}};
-  }else if(kind==='dotted'){
-    var base=twPick(level==='A'?TW_NOTES.slice(1,3):TW_NOTES.slice(1,5),rng);
-    var beats=base.beats*1.5,c2=twBeatChoices(beats,rng);
-    q={promptKey:'A dot adds half the value. How many beats is this dotted note in 4/4?',
-      visual:musNoteSvg(base.code,true,'dotted '+base.name),visualIsSvg:true,choices:c2.choices,answer:c2.answer,
-      explainKey:'A dotted {n} is {b} plus half of itself: {t} beat(s).',
-      explainVars:{n:base.name,b:twBeatLabel(base.beats),t:twBeatLabel(beats)}};
-  }else if(kind==='tie'){
-    var a=twPick(TW_NOTES.slice(1,4),rng),b=twPick(TW_NOTES.slice(1,4),rng);
-    var total=a.beats+b.beats,c3=twBeatChoices(total,rng);
-    q={promptKey:'Two tied notes sound as one. How many beats in total?',
-      visual:musGroupSvg([{code:a.code,tie:true},{code:b.code}],'tied notes'),visualIsSvg:true,choices:c3.choices,answer:c3.answer,
-      explainKey:'Add them together: {a} + {b} = {t} beat(s).',
-      explainVars:{a:twBeatLabel(a.beats),b:twBeatLabel(b.beats),t:twBeatLabel(total)}};
-  }else if(kind==='complete'){
-    var meter=level==='A'?4:twPick([3,4],rng);
-    var missing=twPick([0.5,1,1.5,2].filter(function(x){return x<meter;}),rng);
-    var used=meter-missing;
-    var names=TW_NOTES.concat(TW_RESTS).concat([
-      {name:'dotted half note',beats:3},{name:'dotted quarter note',beats:1.5}]);
-    var right=twPick(names.filter(function(n){return n.beats===missing;}),rng);
-    var wrong=names.filter(function(n){return n.beats!==missing;})
-      .map(function(n){return n.name;});
-    var c4=twChoices(right.name,wrong,rng);
-    q={promptKey:'A measure in {m}/4 already has {u} beat(s). What completes the measure?',
-      promptVars:{m:meter,u:twBeatLabel(used)},
-      visual:meter+'/4',choices:c4.choices,answer:c4.answer,
-      explainKey:'{m} - {u} = {x} beat(s) left, so a {n} completes it.',
-      explainVars:{m:meter,u:twBeatLabel(used),x:twBeatLabel(missing),n:right.name}};
-  }else if(kind==='groupSum'){
-    var count=level==='A'?3:4,items=[],sum=0;
-    for(var i=0;i<count;i++){
-      var it=twPick(TW_NOTES.slice(1,4).concat(TW_RESTS.slice(2,4)),rng);
-      items.push(it);sum+=it.beats;
-    }
-    var c5=twBeatChoices(sum,rng);
-    q={promptKey:'Add up every note and rest. How many beats in total?',
-      visual:musGroupSvg(items.map(function(x){return {code:x.code,rest:TW_RESTS.indexOf(x)>=0};}),'notes and rests'),visualIsSvg:true,
-      choices:c5.choices,answer:c5.answer,
-      explainKey:'The values add to {t} beat(s).',
-      explainVars:{t:twBeatLabel(sum)}};
-  }else if(kind==='timeSig'){
-    var top=twPick([2,3,4,6],rng);
-    var askTop=rng()<0.5;
-    var c6=askTop?twChoices(String(top),['2','3','4','6','8'],rng)
-      :twChoices('quarter note',['half note','quarter note','eighth note','whole note'],rng);
-    q={promptKey:askTop?'In {t}/4, how many beats are in each measure?'
-        :'In {t}/4, which note value gets one beat?',
-      promptVars:{t:top},visual:top+'/4',choices:c6.choices,answer:c6.answer,
-      explainKey:'The top number counts beats per measure; the bottom 4 means a quarter note gets one beat.',
-      explainVars:{}};
-  }else{ /* clef */
-    var treble=rng()<0.5;
-    var c7=twChoices(treble?'Treble clef':'Bass clef',
-      ['Treble clef','Bass clef','Alto clef','Tenor clef'],rng);
-    q={promptKey:'Which clef is this?',visual:musClefSvg(treble?'treble':'bass'),visualIsSvg:true,
-      choices:c7.choices,answer:c7.answer,
-      explainKey:treble?'The curl wraps the G line: treble clef.'
-        :'The two dots surround the F line: bass clef.',explainVars:{}};
-  }
-  q.unit='notation';q.kind=kind;return q;
-}
-var TW_LETTERS=['C','D','E','F','G','A','B'];
-var TW_SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-function twName(letter,acc){
-  return letter+(acc===1?'#':acc===-1?'b':acc===2?'##':acc===-2?'bb':'');
-}
-function twParse(name){
-  var letter=name.charAt(0),acc=0;
-  if(name.indexOf('#')>=0)acc=name.split('#').length-1;
-  if(name.length>1&&name.charAt(1)==='b')acc=-(name.split('b').length-1);
-  return {letter:letter,acc:acc,midi:TW_SEMI[letter]+acc};
-}
-function twStepAbove(name,steps){
-  var p=twParse(name),target=p.midi+steps,li=TW_LETTERS.indexOf(p.letter);
-  var cands=[];
-  [0,1].forEach(function(d){
-    var letter=TW_LETTERS[(li+d)%7];
-    var base=TW_SEMI[letter]+(li+d>=7?12:0);
-    var acc=target-base;
-    if(acc>=-1&&acc<=1)cands.push({d:d,letter:letter,acc:acc});
-  });
-  if(steps===2)cands=cands.filter(function(c){return c.d===1;});
-  cands.sort(function(a,b){
-    function rank(c){return c.acc===0?0:(c.d===0&&c.acc===1)?1:2;}
-    return rank(a)-rank(b);
-  });
-  return cands.length?twName(cands[0].letter,cands[0].acc):null;
-}
-var TW_ENHARMONIC=[['F#','Gb'],['C#','Db'],['G#','Ab'],
-  ['D#','Eb'],['A#','Bb'],['E','Fb'],['B','Cb'],
-  ['F','E#'],['C','B#']];
-var TW_KEYSIG=[
-  {key:'C major',n:0,type:'none'},{key:'G major',n:1,type:'sharp'},
-  {key:'D major',n:2,type:'sharp'},{key:'A major',n:3,type:'sharp'},
-  {key:'E major',n:4,type:'sharp'},{key:'F major',n:1,type:'flat'},
-  {key:'Bb major',n:2,type:'flat'},{key:'Eb major',n:3,type:'flat'},
-  {key:'Ab major',n:4,type:'flat'}
-];
-var TW_SHARP_ORDER=['F#','C#','G#','D#','A#','E#','B#'];
-var TW_FLAT_ORDER=['Bb','Eb','Ab','Db','Gb','Cb','Fb'];
-function twBasicsQ(kind,level,rng){
-  var q;
-  if(kind==='enharmonic'){
-    var pair=twPick(level==='A'?TW_ENHARMONIC.slice(0,5):TW_ENHARMONIC,rng);
-    var flip=rng()<0.5,shown=flip?pair[1]:pair[0],right=flip?pair[0]:pair[1];
-    var wrong=TW_ENHARMONIC.map(function(p){return p[0];})
-      .concat(TW_ENHARMONIC.map(function(p){return p[1];}))
-      .filter(function(x){return x!==right&&x!==shown&&
-        twParse(x).midi%12!==twParse(right).midi%12;});
-    var c=twChoices(right,wrong,rng);
-    q={promptKey:'Which note sounds exactly the same pitch as {n}?',
-      promptVars:{n:shown},visual:shown,choices:c.choices,answer:c.answer,
-      explainKey:'{a} and {b} are enharmonic: same pitch, different spelling.',
-      explainVars:{a:shown,b:right}};
-  }else if(kind==='stepSize'){
-    var i=Math.floor(rng()*7),a=TW_LETTERS[i],b=TW_LETTERS[(i+1)%7];
-    var half=(TW_SEMI[b]+(i===6?12:0)-TW_SEMI[a])===1;
-    var c2=twChoices(half?'Half step':'Whole step',
-      ['Half step','Whole step','Octave','Unison'],rng);
-    q={promptKey:'From {a} up to {b} is a...',promptVars:{a:a,b:b},
-      visual:a+' \u2192 '+b,choices:c2.choices,answer:c2.answer,
-      explainKey:half?'There is no key between {a} and {b}: a half step.'
-        :'{a} to {b} skips one piano key: a whole step.',
-      explainVars:{a:a,b:b}};
-  }else if(kind==='accidental'){
-    var opts=[
-      {sym:1,label:'Sharp sign',right:'Raises the note a half step'},
-      {sym:-1,label:'Flat sign',right:'Lowers the note a half step'},
-      {sym:0,label:'Natural sign',right:'Cancels a sharp or flat'}];
-    var o=twPick(opts,rng);
-    var c3=twChoices(o.right,opts.map(function(x){return x.right;})
-      .concat(['Raises the note a whole step']),rng);
-    q={promptKey:'What does this sign do to a note?',visual:musAccSvg(o.sym,o.label),visualIsSvg:true,
-      choices:c3.choices,answer:c3.answer,
-      explainKey:'{s} {r}.',explainVars:{s:o.label,r:o.right.toLowerCase()}};
-  }else if(kind==='stepAbove'){
-    var whole=rng()<0.5;
-    var sources=level==='A'?['C','D','E','F','G','A','B']
-      :['C','D','Eb','F','G','Ab','Bb','F#','C#'];
-    var src=twPick(sources,rng),right2=twStepAbove(src,whole?2:1);
-    var wrong2=['C','D','E','F','G','A','B','C#','Eb','F#','Ab','Bb']
-      .filter(function(x){return x!==right2&&twParse(x).midi%12!==twParse(right2).midi%12;});
-    var c4=twChoices(right2,wrong2,rng);
-    q={promptKey:whole?'Which note is a whole step above {n}?'
-        :'Which note is a half step above {n}?',
-      promptVars:{n:src},visual:src,choices:c4.choices,answer:c4.answer,
-      explainKey:'Count {s} from {a} and you land on {b}.',
-      explainVars:{s:whole?'two half steps':'one half step',a:src,b:right2}};
-  }else if(kind==='keySigCount'){
-    var k=twPick(level==='A'?TW_KEYSIG.slice(0,7):TW_KEYSIG,rng);
-    var label=k.n===0?'No sharps or flats'
-      :k.n+' '+(k.type==='sharp'?(k.n===1?'sharp':'sharps'):(k.n===1?'flat':'flats'));
-    var labels=['No sharps or flats','1 sharp','2 sharps','3 sharps','4 sharps',
-      '1 flat','2 flats','3 flats','4 flats'].filter(function(x){return x!==label;});
-    var c5=twChoices(label,labels,rng);
-    q={promptKey:'How many sharps or flats are in the key signature of {k}?',
-      promptVars:{k:k.key},visual:k.key,choices:c5.choices,answer:c5.answer,
-      explainKey:'{k} has {l}.',explainVars:{k:k.key,l:label.toLowerCase()}};
-  }else if(kind==='keySigWhich'){
-    var kk=twPick(TW_KEYSIG.slice(1),rng);
-    var order=kk.type==='sharp'?TW_SHARP_ORDER:TW_FLAT_ORDER;
-    var inside=order.slice(0,kk.n),outside=order.slice(kk.n);
-    var askIn=inside.length<3||rng()<0.5;
-    var right3=askIn?twPick(inside,rng):twPick(outside,rng);
-    var wrong3=order.filter(function(x){return x!==right3&&
-      (askIn?inside.indexOf(x)<0:inside.indexOf(x)>=0);});
-    var c6=twChoices(right3,wrong3,rng);
-    q={promptKey:askIn?'Which of these is in the key signature of {k}?'
-        :'Which of these is NOT in the key signature of {k}?',
-      promptVars:{k:kk.key},visual:kk.key,choices:c6.choices,answer:c6.answer,
-      explainKey:'{k} uses {list}.',
-      explainVars:{k:kk.key,list:inside.join(', ')}};
-  }else{ /* order */
-    var sharps=rng()<0.5,ord=sharps?TW_SHARP_ORDER:TW_FLAT_ORDER;
-    var pos=1+Math.floor(rng()*5);
-    var c7=twChoices(ord[pos],ord.filter(function(x){return x!==ord[pos];}),rng);
-    q={promptKey:sharps?'Sharps are added in order. After {a}, which sharp comes next?'
-        :'Flats are added in order. After {a}, which flat comes next?',
-      promptVars:{a:ord[pos-1]},visual:ord.slice(0,pos).join(' '),
-      choices:c7.choices,answer:c7.answer,
-      explainKey:'The order is {list}.',explainVars:{list:ord.join(', ')}};
-  }
-  q.unit='basics';q.kind=kind;return q;
-}
-var TW_SHARP_NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-var TW_FLAT_NAMES=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
-function twMidiName(midi,flat){
-  var pc=((midi%12)+12)%12,oct=Math.floor(midi/12)-1;
-  return ((flat?TW_FLAT_NAMES:TW_SHARP_NAMES)[pc])+oct;
-}
-function twIsBlack(midi){return [1,3,6,8,10].indexOf(((midi%12)+12)%12)>=0;}
-function twKeyboardSvg(highlight){
-  var lo=60,hi=83,whiteW=34,whites=[],m;
-  for(m=lo;m<=hi;m++)if(!twIsBlack(m))whites.push(m);
-  var W=whites.length*whiteW,s='<svg viewBox="0 0 '+W+' 190" role="img" aria-label="Piano keyboard">';
-  whites.forEach(function(midi,i){
-    s+='<rect data-tw-key="'+midi+'" x="'+(i*whiteW)+'" y="0" width="'+whiteW+
-      '" height="180" fill="'+(midi===highlight?'#e3b24c':'#fff')+
-      '" stroke="#333" stroke-width="1.5"/>';
-    if(midi%12===0)s+='<text x="'+(i*whiteW+whiteW/2)+'" y="200" font-size="0" fill="none">C</text>';
-  });
-  var wi=0;
-  for(m=lo;m<=hi;m++){
-    if(!twIsBlack(m)){wi++;continue;}
-    var x=wi*whiteW-11;
-    s+='<rect data-tw-key="'+m+'" x="'+x+'" y="0" width="22" height="112" fill="'+
-      (m===highlight?'#c8322b':'#111')+'" stroke="#333" stroke-width="1.5"/>';
-  }
-  return s+'</svg>';
-}
-function twKeyboardQ(kind,level,rng){
-  var q,lo=60,hi=83;
-  function randMidi(blackOnly){
-    var pool=[];
-    for(var m=lo;m<=hi;m++){
-      if(level==='A'&&!blackOnly&&twIsBlack(m))continue;
-      if(blackOnly&&!twIsBlack(m))continue;
-      pool.push(m);
-    }
-    return twPick(pool,rng);
-  }
-  if(kind==='nameKey'){
-    var midi=randMidi(false),flat=twIsBlack(midi)&&rng()<0.5;
-    var right=twMidiName(midi,flat),wrong=[];
-    for(var om2=lo;om2<=hi;om2++){
-      if(om2!==midi&&!(level==='A'&&twIsBlack(om2)))wrong.push(twMidiName(om2,flat));
-    }
-    var c=twChoices(right,wrong,rng);
-    q={promptKey:'What is the highlighted piano key?',visual:twKeyboardSvg(midi),
-      visualIsSvg:true,choices:c.choices,answer:c.answer,midi:midi,
-      explainKey:'That key is {n}. Middle C is C4; each octave starts on C.',
-      explainVars:{n:right}};
-  }else if(kind==='tapKey'){
-    var target=randMidi(level==='B'&&rng()<0.5);
-    var flat2=twIsBlack(target)&&rng()<0.5;
-    var name=twMidiName(target,flat2);
-    q={promptKey:'Tap {n} on the keyboard.',promptVars:{n:name},
-      visual:twKeyboardSvg(-1),visualIsSvg:true,choices:[],answer:-1,
-      midi:target,tapKey:true,
-      explainKey:'{n} is the highlighted spot in the answer. White keys repeat C D E F G A B; black keys sit in groups of two and three.',
-      explainVars:{n:name}};
-  }else if(kind==='octave'){
-    var opts=[
-      {p:'Middle C is written as...',right:'C4',wrong:['C3','C5','C2']},
-      {p:'The C one octave above middle C is...',right:'C5',wrong:['C4','C6','G4']},
-      {p:'How many half steps are in one octave?',right:'12',wrong:['7','8','10']},
-      {p:'How many white keys are in one octave?',right:'7',wrong:['5','8','12']}];
-    var o=twPick(opts,rng),c2=twChoices(o.right,o.wrong,rng);
-    q={promptKey:o.p,visual:twKeyboardSvg(60),visualIsSvg:true,
-      choices:c2.choices,answer:c2.answer,
-      explainKey:'Middle C is C4. An octave spans 12 half steps and 7 white keys.',
-      explainVars:{}};
-  }else{ /* blackKeyName */
-    var bm=randMidi(true),useFlat=rng()<0.5;
-    var right2=twMidiName(bm,useFlat).replace(/[0-9]/g,'');
-    var wrong2=[];
-    for(var om=lo;om<=hi;om++){
-      if(om!==bm&&twIsBlack(om))wrong2.push(twMidiName(om,useFlat).replace(/[0-9]/g,''));
-    }
-    var c3=twChoices(right2,wrong2,rng);
-    q={promptKey:'Black keys have two names. One name for the highlighted key is...',
-      visual:twKeyboardSvg(bm),visualIsSvg:true,choices:c3.choices,
-      answer:c3.answer,midi:bm,
-      explainKey:'That black key is {n} (its other name sounds the same).',
-      explainVars:{n:right2}};
-  }
-  q.unit='keyboard';q.kind=kind;return q;
-}
-var TW_TERMS=[
-  {term:'pianissimo (pp)',sym:'pp',en:'very soft',es:'muy suave'},
-  {term:'piano (p)',sym:'p',en:'soft',es:'suave'},
-  {term:'mezzo-piano (mp)',sym:'mp',en:'medium soft',es:'medio suave'},
-  {term:'mezzo-forte (mf)',sym:'mf',en:'medium loud',es:'medio fuerte'},
-  {term:'forte (f)',sym:'f',en:'loud',es:'fuerte'},
-  {term:'fortissimo (ff)',sym:'ff',en:'very loud',es:'muy fuerte'},
-  {term:'crescendo',sym:'crescendo',en:'gradually louder',es:'cada vez más fuerte'},
-  {term:'decrescendo',sym:'decrescendo',en:'gradually softer',es:'cada vez más suave'},
-  {term:'largo',en:'very slow and broad',es:'muy lento y amplio'},
-  {term:'adagio',en:'slow and stately',es:'lento y majestuoso'},
-  {term:'andante',en:'walking pace',es:'a paso de caminata'},
-  {term:'moderato',en:'moderate pace',es:'tempo moderado'},
-  {term:'allegro',en:'fast and bright',es:'rápido y brillante'},
-  {term:'vivace',en:'lively and fast',es:'vivo y rápido'},
-  {term:'presto',en:'very fast',es:'muy rápido'},
-  {term:'ritardando (rit.)',en:'gradually slowing down',es:'ralentizando poco a poco'},
-  {term:'accelerando (accel.)',en:'gradually speeding up',es:'acelerando poco a poco'},
-  {term:'a tempo',en:'back to the original speed',es:'volver al tempo original'},
-  {term:'staccato',sym:'staccato',en:'short and detached',es:'corto y separado'},
-  {term:'legato',en:'smooth and connected',es:'suave y conectado'},
-  {term:'accent',sym:'accent',en:'play with a strong attack',es:'tocar con un ataque fuerte'},
-  {term:'tenuto',sym:'tenuto',en:'hold for full value',es:'mantener el valor completo'},
-  {term:'fermata',sym:'fermata',en:'hold longer than written',es:'mantener más de lo escrito'},
-  {term:'slur',en:'a curved line grouping notes smoothly',es:'una línea curva que agrupa notas suavemente'},
-  {term:'tie',en:'a curved line joining two notes into one sound',es:'una línea curva que une dos notas en un solo sonido'},
-  {term:'repeat sign',sym:'repeat',en:'play that section again',es:'tocar esa sección otra vez'},
-  {term:'D.C. al Fine',en:'go back to the start and play to Fine',es:'volver al inicio y tocar hasta Fine'},
-  {term:'coda',en:'a closing section at the end',es:'una sección final de cierre'},
-  {term:'dolce',en:'sweetly',es:'dulcemente'},
-  {term:'espressivo',en:'with expression',es:'con expresión'},
-  {term:'marcato',en:'marked and accented',es:'marcado y acentuado'}
-];
-function twSymbolsQ(kind,level,rng){
-  var q,pool=level==='A'?TW_TERMS.slice(0,18):TW_TERMS;
-  if(kind==='symbol'){
-    var withSym=pool.filter(function(t){return t.sym;});
-    var t=twPick(withSym,rng);
-    var c=twChoices(t.term,pool.map(function(x){return x.term;})
-      .filter(function(x){return x!==t.term;}),rng);
-    q={promptKey:'What does this symbol mean?',visual:musSymSvg(t.sym,t.term),visualIsSvg:true,
-      choices:c.choices,answer:c.answer,
-      explainKey:'{s} means {term}: {meaning}.',
-      explainVars:{s:'That symbol',term:t.term,meaning:t.en},
-      explainVarsEs:{s:'That symbol',term:t.term,meaning:t.es}};
-  }else if(kind==='meaningToTerm'){
-    var t2=twPick(pool,rng);
-    var right={t:t2.term,es:t2.term};
-    var wrong=pool.filter(function(x){return x!==t2;})
-      .map(function(x){return {t:x.term,es:x.term};});
-    var c2=twChoices(right,wrong,rng);
-    q={promptKey:'Which term means \u201c{m}\u201d?',promptVars:{m:t2.en},
-      promptVarsEs:{m:t2.es},visual:'?',choices:c2.choices,answer:c2.answer,
-      explainKey:'{term} means {meaning}.',
-      explainVars:{term:t2.term,meaning:t2.en},
-      explainVarsEs:{term:t2.term,meaning:t2.es}};
-  }else{
-    var t3=twPick(pool,rng);
-    var right2={t:t3.en,es:t3.es};
-    var wrong2=pool.filter(function(x){return x!==t3;})
-      .map(function(x){return {t:x.en,es:x.es};});
-    var c3=twChoices(right2,wrong2,rng);
-    q={promptKey:'What does {term} mean?',promptVars:{term:t3.term},
-      visual:t3.sym?musSymSvg(t3.sym,t3.term):t3.term,visualIsSvg:!!t3.sym,choices:c3.choices,answer:c3.answer,
-      explainKey:'{term} means {meaning}.',
-      explainVars:{term:t3.term,meaning:t3.en},
-      explainVarsEs:{term:t3.term,meaning:t3.es}};
-  }
-  q.unit='symbols';q.kind=kind;return q;
-}
-var TW_KINDS={
-  notation:['value','restValue','dotted','tie','complete','groupSum','timeSig','clef'],
-  basics:['enharmonic','stepSize','accidental','stepAbove','keySigCount','keySigWhich','order'],
-  keyboard:['nameKey','tapKey','octave','blackKeyName'],
-  symbols:['termToMeaning','meaningToTerm','symbol']
-};
-function twMakeQuestion(unit,kind,level,rng){
-  if(unit==='notation')return twNotationQ(kind,level,rng);
-  if(unit==='basics')return twBasicsQ(kind,level,rng);
-  if(unit==='keyboard')return twKeyboardQ(kind,level,rng);
-  return twSymbolsQ(kind,level,rng);
-}
-function twMakeWorksheet(unit,level,rng){
-  rng=rng||Math.random;
-  var kinds=TW_KINDS[unit],qs=[],seen={},guard=0;
-  while(qs.length<TW_PER_SHEET&&guard<400){
-    guard++;
-    var kind=kinds[qs.length%kinds.length];
-    if(qs.length>=kinds.length)kind=twPick(kinds,rng);
-    var q=twMakeQuestion(unit,kind,level,rng);
-    var sig=q.kind+'|'+q.promptKey+'|'+JSON.stringify(q.promptVars||{})+'|'+q.visual;
-    if(seen[sig])continue;
-    seen[sig]=1;q.level=level;qs.push(q);
-  }
-  return twShuffle(qs,rng);
-}
-function twGradeQuestion(q,choiceIdx,midi){
-  if(q.tapKey)return midi===q.midi;
-  return choiceIdx===q.answer;
-}
-var twFromClass=null,twWired=false,twQueueTried=false;
-var tw={unit:LS.get('twUnit','notation'),level:LS.get('twLevel','A'),
-  qs:[],idx:0,correct:0,answered:0,streak:0,best:0,locked:false,detail:[]};
-if(!TW_KINDS[tw.unit])tw.unit='notation';
-if(tw.level!=='A'&&tw.level!=='B')tw.level='A';
-function twAccuracy(){return tw.answered?Math.round(100*tw.correct/tw.answered):null;}
-function twFinished(){return tw.qs.length>0&&tw.answered>=tw.qs.length;}
-function twSummary(){
-  var acc=twAccuracy(),g=gradeBand(acc);
-  return {unit:tw.unit,worksheet:tw.level,attempts:tw.answered,
-    correct:tw.correct,accuracy:acc,grade:g?g.letter:null,
-    gradeLabel:g?g.label:null,bestStreak:tw.best,total:tw.qs.length};
-}
-function twPayload(student,cls){
-  return {action:'activity-submit',activity:'theory-worksheet',
-    student:student,class:cls,unit:tw.unit,worksheet:tw.level,
-    attempts:tw.answered,correct:tw.correct,accuracy:twAccuracy(),
-    grade:(gradeBand(twAccuracy())||{}).letter||null,
-    summary:twSummary(),detail:tw.detail,clientTime:Date.now()};
-}
-function twFill(template,vars){
-  var s=tr(template);
-  Object.keys(vars||{}).forEach(function(k){
-    s=s.split('{'+k+'}').join(tr(String(vars[k])));
-  });
-  return s;
-}
-function twChoiceLabel(c){
-  if(typeof c==='object')return LANG==='es'?(c.es||c.t):c.t;
-  return tr(c);
-}
-function twUnitLabel(id){
-  var u=TW_UNITS.filter(function(x){return x.id===id;})[0];
-  return u?tr(u.label):id;
-}
-function twRenderContext(){
-  var back=$('twBackBtn');
-  if(back)back.textContent=twFromClass?('\u2039 '+classLabel(twFromClass)):tr('‹ Back to Tools');
-  var ctx=$('twContext');
-  if(ctx)ctx.textContent=twFromClass
-    ?tr('Theory Worksheets for {c}').replace('{c}',classLabel(twFromClass))
-    :tr('Open Theory Worksheets from your class page so your results are labeled with your class, or pick your class below.');
-  var sel=$('twClass');
-  if(sel){
-    var cur=twFromClass||sel.value||'';
-    sel.innerHTML='';
-    sel.appendChild(h('option',{value:''},tr('Pick your class')));
-    CLASSES.forEach(function(c){sel.appendChild(h('option',{value:c},classLabel(c)));});
-    sel.value=cur;
-  }
-  var nm=$('twName');
-  if(nm&&!nm.value)nm.value=LS.get('name','')||($('studentName')?$('studentName').value:'');
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tw-unit]'),function(b){
-    b.classList.toggle('on',b.getAttribute('data-tw-unit')===tw.unit);
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tw-level]'),function(b){
-    b.classList.toggle('on',b.getAttribute('data-tw-level')===tw.level);
-  });
-}
-function twRenderScore(){
-  var el=$('twScore');if(!el)return;
-  el.textContent=tr('Score')+': '+tw.correct+' / '+tw.answered+
-    ' \u00b7 '+tr('Accuracy')+': '+(tw.answered?gradeText(twAccuracy()):'\u2013')+
-    ' \u00b7 '+tr('Streak')+': '+tw.streak;
-  var sum=$('twSummary');
-  if(sum){
-    sum.textContent=tr('Your Theory Worksheet')+': '+twUnitLabel(tw.unit)+
-      ' '+tw.level+' \u00b7 '+tw.answered+' / '+tw.qs.length+' '+
-      tr('answered')+' \u00b7 '+tr('Grade')+': '+
-      (tw.answered?gradeText(twAccuracy()):'\u2013')+
-      (twFinished()?' \u00b7 '+tr('Worksheet complete. Send it for credit!')
-        :' \u00b7 '+tr('Finish all 10 questions to send for credit.'));
-  }
-}
-function twStart(){
-  tw.qs=twMakeWorksheet(tw.unit,tw.level);
-  tw.idx=0;tw.correct=0;tw.answered=0;tw.streak=0;tw.best=0;
-  tw.locked=false;tw.detail=[];
-  twRenderQuestion();
-}
-function twRenderQuestion(){
-  twRenderContext();twRenderScore();
-  var q=tw.qs[tw.idx],prog=$('twProgress'),prompt=$('twPrompt'),
-    vis=$('twVisual'),box=$('twChoices'),fb=$('twFeedback'),next=$('twNextBtn');
-  if(!q){
-    if(prog)prog.textContent='';
-    if(prompt)prompt.textContent=tr('Worksheet complete. Send it for credit!');
-    if(vis)vis.innerHTML='';
-    if(box)box.innerHTML='';
-    if(next)next.hidden=true;
-    return;
-  }
-  if(prog)prog.textContent=twUnitLabel(tw.unit)+' '+tw.level+' \u00b7 '+
-    tr('Question')+' '+(tw.idx+1)+' / '+tw.qs.length;
-  var vars=(LANG==='es'&&q.promptVarsEs)?q.promptVarsEs:(q.promptVars||{});
-  if(prompt)prompt.textContent=twFill(q.promptKey,vars);
-  if(vis){
-    if(q.visualIsSvg)vis.innerHTML=q.visual;
-    else vis.textContent=q.visual;
-    vis.classList.toggle('tw-svg',!!q.visualIsSvg);
-  }
-  if(fb)fb.textContent='';
-  if(next)next.hidden=true;
-  tw.locked=false;
-  if(box){
-    box.innerHTML='';
-    q.choices.forEach(function(c,i){
-      var b=h('button',{type:'button'},twChoiceLabel(c));
-      b.addEventListener('click',function(){twAnswer(i,null);});
-      box.appendChild(b);
-    });
-  }
-}
-function twAnswer(choiceIdx,midi){
-  var q=tw.qs[tw.idx];
-  if(!q||tw.locked)return false;
-  tw.locked=true;
-  var ok=twGradeQuestion(q,choiceIdx,midi);
-  tw.answered++;
-  if(ok){tw.correct++;tw.streak++;if(tw.streak>tw.best)tw.best=tw.streak;}
-  else tw.streak=0;
-  tw.detail.push({kind:q.kind,correct:ok});
-  var fb=$('twFeedback');
-  if(fb)fb.textContent=(ok?tr('Correct! '):tr('Not quite. '))+
-    twFill(q.explainKey,(LANG==='es'&&q.explainVarsEs)?q.explainVarsEs:(q.explainVars||{}));
-  var box=$('twChoices');
-  if(box)Array.prototype.forEach.call(box.children,function(b,i){
-    b.disabled=true;
-    if(i===q.answer)b.classList.add('nr-right');
-    else if(i===choiceIdx)b.classList.add('nr-wrong');
-  });
-  if(q.tapKey){
-    var vis=$('twVisual');
-    if(vis)vis.innerHTML=twKeyboardSvg(q.midi);
-  }
-  var next=$('twNextBtn');
-  if(next){
-    next.hidden=false;
-    next.textContent=tw.idx+1>=tw.qs.length
-      ?tr('See my grade'):tr('Next question');
-  }
-  twRenderScore();
-  return ok;
-}
-function twRenderLang(){
-  twRenderContext();twRenderScore();
-  var q=tw.qs[tw.idx];if(!q)return;
-  var prog=$('twProgress'),prompt=$('twPrompt'),box=$('twChoices');
-  if(prog)prog.textContent=twUnitLabel(tw.unit)+' '+tw.level+' \u00b7 '+
-    tr('Question')+' '+(tw.idx+1)+' / '+tw.qs.length;
-  var vars=(LANG==='es'&&q.promptVarsEs)?q.promptVarsEs:(q.promptVars||{});
-  if(prompt)prompt.textContent=twFill(q.promptKey,vars);
-  if(box)Array.prototype.forEach.call(box.children,function(b,i){
-    if(q.choices[i]!=null)b.textContent=twChoiceLabel(q.choices[i]);
-  });
-}
-function twNext(){
-  if(tw.idx<tw.qs.length)tw.idx++;
-  twRenderQuestion();
-}
-function twQueue(){return LS.get('twQueue',[]);}
-function twSetQueue(q){LS.set('twQueue',q);}
-function twTryQueue(){
-  if(twQueueTried||!cfg('driveUrl'))return;
-  var q=twQueue();if(!q.length)return;
-  twQueueTried=true;
-  gasPost(q[0]).then(function(){
-    twSetQueue(twQueue().slice(1));
-    status($('twMsg'),tr('Sent. Your teacher has your Theory Worksheet results.'));
-  }).catch(function(){/* stays queued until the connection is updated */});
-}
-function submitTheoryResults(){
-  var name=($('twName').value||'').trim();
-  var cls=twFromClass||$('twClass').value||'';
-  if(!name){status($('twMsg'),tr('Type your name first so your teacher knows whose results these are.'),true);return;}
-  if(!cls){status($('twMsg'),tr('Pick your class first.'),true);return;}
-  if(!twFinished()){
-    status($('twMsg'),tr('Finish all 10 questions first, then send your worksheet for credit.'),true);
-    return;
-  }
-  LS.set('name',name);if($('studentName'))$('studentName').value=name;
-  var payload=twPayload(name,cls);
-  if(!cfg('driveUrl')){
-    var q0=twQueue();q0.push(payload);twSetQueue(q0);
-    status($('twMsg'),tr('Saved on this device. It will send when the teacher connection is ready.'));
-    return;
-  }
-  status($('twMsg'),tr('Sending...'));
-  gasPost(payload).then(function(){
-    status($('twMsg'),tr('Sent. Your teacher has your Theory Worksheet results.'));
-  }).catch(function(){
-    var q=twQueue();q.push(payload);twSetQueue(q);
-    status($('twMsg'),tr('Saved on this device. It will send when the teacher connection is ready.'));
-  });
-}
-function renderTheoryResults(rows){
-  var list=$('twTeacherList');if(!list)return;
-  list.innerHTML='';
-  if(!rows||!rows.length){
-    list.appendChild(h('p',{className:'muted'},tr('No theory worksheet results yet.')));
-    return;
-  }
-  rows.slice().sort(function(a,b){return b.time-a.time;}).forEach(function(r){
-    var s=r.summary||{};
-    var bits=[new Date(r.time).toLocaleString(),r.student,r.class];
-    if(s.unit)bits.push(twUnitLabel(s.unit)+(s.worksheet?' '+s.worksheet:''));
-    if(s.attempts!=null)bits.push(s.correct+' / '+s.attempts);
-    if(s.accuracy!=null)bits.push(gradeText(s.accuracy));
-    list.appendChild(h('p',{className:'box'},bits.filter(Boolean).join(' \u00b7 ')));
-  });
-}
-function loadTheoryResults(){
-  if(!teacherKey){status($('twTeacherMsg'),'Log in first.',true);return;}
-  status($('twTeacherMsg'),'Checking...');
-  gasPost({action:'activity-list',activity:'theory-worksheet',key:teacherKey}).then(function(j){
-    status($('twTeacherMsg'),'');
-    renderTheoryResults(j.rows||[]);
-  }).catch(function(){
-    status($('twTeacherMsg'),tr('Theory Worksheet results are not set up yet. Student results saved on their devices will send once the teacher connection is updated.'),true);
-    renderTheoryResults([]);
-  });
-}
-function openTheoryWorksheets(cls){
-  leavePiece();twFromClass=cls||null;
-  show('vToolTheory');renderTheoryWorksheets();
-}
-function renderTheoryWorksheets(){
-  if(!twWired){
-    twWired=true;
-    $('twBackBtn').addEventListener('click',function(){
-      if(twFromClass){classSel=twFromClass;renderClasses();show('vClasses');}
-      else show('vTools');
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tw-unit]'),function(b){
-      b.addEventListener('click',function(){
-        tw.unit=b.getAttribute('data-tw-unit');LS.set('twUnit',tw.unit);twStart();
-      });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tw-level]'),function(b){
-      b.addEventListener('click',function(){
-        tw.level=b.getAttribute('data-tw-level');LS.set('twLevel',tw.level);twStart();
-      });
-    });
-    $('twNewBtn').addEventListener('click',twStart);
-    $('twNextBtn').addEventListener('click',twNext);
-    $('twVisual').addEventListener('click',function(e){
-      var r=e.target.closest?e.target.closest('[data-tw-key]'):null;
-      if(r)twAnswer(null,+r.getAttribute('data-tw-key'));
-    });
-    $('twSubmitBtn').addEventListener('click',submitTheoryResults);
-    var rb=$('twRefreshBtn');
-    if(rb)rb.addEventListener('click',loadTheoryResults);
-  }
-  twRenderContext();
-  if(!tw.qs.length)twStart();else twRenderScore();
-  twTryQueue();
-}
-window.__hub={parseScore:parseScore,buildTimeline:buildTimeline,nameSound:nameSound,S:S,P:P,rrPayload:rrPayload,rrSummary:rrSummary,openRhythmRockers:openRhythmRockers,gradeBand:gradeBand,gradeText:gradeText,nrMakeNote:nrMakeNote,nrRandomNote:nrRandomNote,nrCheck:nrCheck,nrStaffSvg:nrStaffSvg,nrPayload:nrPayload,nrSummary:nrSummary,nrAnswer:nrAnswer,nrNext:nrNext,openNoteReader:openNoteReader,NR_RANGES:NR_RANGES,nrState:function(){return nr;},rrNormCount:rrNormCount,rrCountOk:rrCountOk,rrGradeTyped:rrGradeTyped,rrExpectedCount:rrExpectedCount,rrTypedPayload:rrTypedPayload,rrRecPayload:rrRecPayload,rrSetMode:rrSetMode,rrTypedState:function(){return rrTyped;},twMakeWorksheet:twMakeWorksheet,twMakeQuestion:twMakeQuestion,twGradeQuestion:twGradeQuestion,twPayload:twPayload,twSummary:twSummary,twMidiName:twMidiName,twIsBlack:twIsBlack,twKeyboardSvg:twKeyboardSvg,twStepAbove:twStepAbove,twBeatLabel:twBeatLabel,TW_UNITS:TW_UNITS,TW_TERMS:TW_TERMS,TW_KEYSIG:TW_KEYSIG,openTheoryWorksheets:openTheoryWorksheets,twState:function(){return tw;},musNoteSvg:musNoteSvg,musRestSvg:musRestSvg,musGroupSvg:musGroupSvg,musAccSvg:musAccSvg,musClefSvg:musClefSvg,musSymSvg:musSymSvg,nrStaffSvg:nrStaffSvg,nrMakeNote:nrMakeNote,renderClasses:renderClasses,CLASSES:CLASSES};
+window.__hub={parseScore:parseScore,buildTimeline:buildTimeline,nameSound:nameSound,S:S,P:P,rrPayload:rrPayload,rrSummary:rrSummary,openRhythmRockers:openRhythmRockers,gradeBand:gradeBand,gradeText:gradeText,nrMakeNote:nrMakeNote,nrRandomNote:nrRandomNote,nrCheck:nrCheck,nrStaffSvg:nrStaffSvg,nrPayload:nrPayload,nrSummary:nrSummary,nrAnswer:nrAnswer,nrNext:nrNext,openNoteReader:openNoteReader,NR_RANGES:NR_RANGES,nrState:function(){return nr;},rrNormCount:rrNormCount,rrCountOk:rrCountOk,rrGradeTyped:rrGradeTyped,rrExpectedCount:rrExpectedCount,rrTypedPayload:rrTypedPayload,rrRecPayload:rrRecPayload,rrSetMode:rrSetMode,rrTypedState:function(){return rrTyped;},musNoteSvg:musNoteSvg,musRestSvg:musRestSvg,musGroupSvg:musGroupSvg,musAccSvg:musAccSvg,musClefSvg:musClefSvg,musSymSvg:musSymSvg,nrStaffSvg:nrStaffSvg,nrMakeNote:nrMakeNote,renderClasses:renderClasses,CLASSES:CLASSES};
 })();
 </script>
 </body>
