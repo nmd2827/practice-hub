@@ -471,6 +471,12 @@ Code map (all inside the last <script> on the page):
                    Worksheets
                    removed for
                    now (Nick).
+  Build 85: Speed
+                   slider down
+                   to 10% (was
+                   40%) for
+                   score pieces
+                   (Nick).
                    practice log and one Choose-your-class button; the blue brand
                    icon opens the class list; Classes view lists classes first,
                    then one class at a time.
@@ -822,7 +828,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
   </div>
   <div class="row"><button id="goClassesBtn" class="primary" type="button" data-i18n="Choose your class">Choose your class</button><button id="goSightBtn" type="button" data-i18n="Sight Reading">Sight Reading</button></div>
   <p id="libStatus" class="status" role="status"></p>
-  <p class="hint">Hub build 84</p>
+  <p class="hint">Hub build 85</p>
 </section>
 
 <section id="vClasses" hidden>
@@ -6135,7 +6141,7 @@ button.brand{border:0;background:transparent;padding:0;text-align:left}
     <div id="transMore" hidden>
     <div class="tempo">
       <label for="tempo" id="tempoLbl" data-i18n="Speed">Speed</label>
-      <input type="range" id="tempo" min="40" max="150" step="5" value="100">
+      <input type="range" id="tempo" min="10" max="150" step="5" value="100">
       <output id="tempoOut" for="tempo">100%</output>
     </div>
     <div class="tsmall" id="tsmall">
@@ -7357,7 +7363,7 @@ function setMode(score){
   $('playBtn').disabled=$('restartBtn').disabled=!score;
   $('tsmall').hidden=!score;
   var t=$('tempo');
-  if(score){t.min=40;t.max=150;t.step=5;t.value=100;$('tempoLbl').textContent=tr('Speed');P.rate=1;}
+  if(score){t.min=10;t.max=150;t.step=5;t.value=100;$('tempoLbl').textContent=tr('Speed');P.rate=1;}
   else{t.min=40;t.max=208;t.step=2;t.value=80;$('tempoLbl').textContent=tr('Tempo');}
   tempoLabel();
 }
